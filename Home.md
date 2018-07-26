@@ -7,9 +7,10 @@ Simply, node generator command, node-red-nodegen converts to node the file which
 
 This documentation explains details of method to create node from two types of source file.
 
- - [How to create node from function node](How-to-create-node-from-function-node)
- - [How to create node from Swagger definition](How-to-create-node-from-Swagger-definition)
+ - [How to create node from function node](#how-to-create-node-from-function-node)
+ - [How to create node from Swagger definition](#how-to-create-node-from-swagger-definition)
 
+<a name="how-to-create-node-from-function-node"></a>
 ### How to create node from function node
 After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
 Because node generator uses function node name as generated node's name, it's better to input node name before exporting the function node.
@@ -217,8 +218,8 @@ You can run the test cases using "npm test" command under the generated director
     npm install
     npm test
 
+<a name="how-to-create-node-from-swagger-definition"></a>
 ### How to create node from Swagger definition
-
 
 #### Module name
 (Same as function node case)
