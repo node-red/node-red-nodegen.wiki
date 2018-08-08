@@ -386,7 +386,7 @@ Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディ
 
 (1) ファンクションノードをjsファイルとしてエクスポートする
 
-![Export function node](https://raw.githubusercontent.com/node-red/node-red-nodegen/master/docs/library.png)
+![Export function node](https://raw.githubusercontent.com/node-red/node-red-nodegen/master/docs/library_ja.png)
 
 (2) node-red-nodegenコマンドを使用してノードを生成する
 
