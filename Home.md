@@ -68,7 +68,7 @@ Simply, Node generator command, node-red-nodegen converts to node the file which
 
     node-red-nodegen \<source file\> -> The command tool outputs the node from the source file
 
-This documentation explains details of method to create node from two types of source file.
+The following documentations explains details of method to create node from two types of source file.
 
  - [How to create node from Swagger definition](#how-to-create-node-from-swagger-definition)
  - [How to create node from function node](#how-to-create-node-from-function-node)
