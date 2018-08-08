@@ -392,7 +392,7 @@ Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディ
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js
 
-Node developer typically imports generated node to pallet of Node-RED flow editor using the additional procedures.
+Node-REDユーザは、通常、追加の手順を使用して、生成されたノードをNode-REDフローエディタのパレットにインポートします。
 
 (3) 生成されたノードのディレクトリにディレクトリを変更する
 
