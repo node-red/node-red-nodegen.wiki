@@ -25,6 +25,9 @@ In this case, Node generator supports development of original node from existing
 #### (3) Reuse of subflow as original node (future functionality)
 
 #### (4) Connection to devices (future functionality)
+Web of Things (WoT) is standard specification to connect IoT devices.
+Node generator will support Web of Things description to create original nodes.
+Currently, there are [a slide](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/images/Plugfest-Bundang-WoT.pdf) and [screenshot](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/result-hitachi.md) of the prototype implementation on GitHub.
 
 ## Generated files which node package contains
 
