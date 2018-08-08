@@ -85,33 +85,59 @@ If you want to change the default module name, you can specify module name using
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --prefix node-red-node
 
 #### Node name
-In the case of node generated from Swagger definition, "info.title" value in Swagger definition is used as generated node's name. Node generator will replace upper case characters and spaces with hyphen to convert appropriate name for npm module and Node-RED node.
+In the case of node generated from Swagger definition, "info.title" value in Swagger definition is used as generated node's name.
+Node generator will replace upper case characters and spaces with hyphen to convert appropriate name for npm module and Node-RED node.
 
+##### Example of swagger definition
 ```
 {
   "swagger": "2.0",
   "info": {
     "description": "...",
     "version": "1.0.0",
-    "title": "Swagger Petstore",  <- Node generator converts the value to "swagger-petstore" and uses it as node name.
+    "title": "Swagger Petstore",  <- Node generator converts this value to "swagger-petstore" and uses it as node name.
     "license": {
       "name": "Apache 2.0",
       "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
     }
   },
+  "host": "petstore.swagger.io",
+  "basePath": "/v2",
+  ...
+}
 ```
 
-
 If you want to change the default name, you can set node name using --name option.
+Especially, user needs to specify node name using --name option when "info.title" value contains a double-byte character instead of alphabet and number because Node generator cannot create node correctly.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
 
 #### Version
-As the default, the version of module is always "0.0.1".
-When you update the version of module, you need to specify --version option.
-Especially, when you publish the generated node on npm repository in the second time, the version option is specified to update the version of module.
+As the default, Node generator uses "info.version" value as the module version.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --version 0.0.2
+##### Example of swagger definition
+```
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "...",
+    "version": "1.0.0",  <- Node generator uses this version number as the module version.
+    "title": "Swagger Petstore",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+  "host": "petstore.swagger.io",
+  "basePath": "/v2",
+  ...
+}
+```
+
+When you update the version of module without incrementation of swagger definition version, you need to specify version option.
+Especially, when you publish the generated node to npm repository in the second time, the version option is specified to update the version of module.
+
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json --version 0.0.2
 
 #### Keywords
 --keywords is useful option for keywords of module on npm repository.
