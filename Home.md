@@ -391,7 +391,7 @@ Therefore, you need to specify the directory and file path as the argument of co
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js
 
-Node developer typically imports generated node to pallet of Node-RED flow editor using the additional procedures.
+Node-RED users typically import generated node to pallet of Node-RED flow editor using the additional procedures.
 
 (3) Change directory to generated node's directory
 
