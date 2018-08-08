@@ -27,7 +27,7 @@ In terms of reuse, the unit of subflow is suitable for sharing with other Node-R
 In the future, Node generator will support functionality for creating original node from subflow.
 Node-RED users can encapsulate their flow as original nodes.
 For example, both template node which has authentication header and http request node which has URL is a typical pair which a lot of Node-RED users use to connect to cloud services.
-Node generator can generate original nodes from subflow which has the flow. And they can easily share them with other Node-RED users via flow library.
+Node generator can generate original nodes from subflow which has the flow. And Node-RED users can easily share their original nodes with other Node-RED users via flow library.
 
 #### (4) Connection to devices (future functionality)
 Web of Things (WoT) is standard specification to connect IoT devices.
