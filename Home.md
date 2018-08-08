@@ -134,7 +134,7 @@ As the default, Node generator uses "info.version" value as the module version.
 }
 ```
 
-When you update the version of module without incrementation of swagger definition version, you need to specify version option.
+When you update the version of module without incrementation of swagger definition version, you need to specify --version option.
 Especially, when you publish the generated node to flow library in the second time, the version option is specified to update the version of module.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --version 0.0.2
