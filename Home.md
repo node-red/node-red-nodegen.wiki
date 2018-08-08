@@ -1,14 +1,21 @@
 Node generator
 ----
-Node generator is command line tool to generate Node-RED node modules from a number of different sources including Swagger specification and function node's source. Using this tool, node developers can dramatically reduce their time to implement Node-RED node modules.
+Node generator is command line tool to generate Node-RED node modules from a number of different sources including Swagger specification and function node's source.
+Using this tool, node developers can dramatically reduce their time to implement Node-RED node modules.
 
 ## Use cases
-Node-RED is useful for rapid development without coding using existing nodes on flow library. On the other hand, once Node-RED users develop their original nodes to realize custom processing, JavaScript coding will be time consuming task. To solve the problem, Node generator generates original node without coding and packages it. There are four types of use case for Node generator.
+Node-RED is useful for rapid development without coding using existing nodes on flow library.
+On the other hand, once Node-RED users develop their original nodes to realize custom processing, JavaScript coding will be time consuming task.
+To solve the problem, Node generator generates original node without coding and packages it.
+There are four types of use case for Node generator.
 
 #### (1) Connection to cloud services
 
 #### (2) Reuse of function node as original node
-Node-RED users use function node to write simple handling using JavaScript. But sometimes they tend to add a lot of JavaScript code into function node when they gradually improve their flow with try and error style development. If the function node has fundamental functionality, reuse of function node for other Node-RED uses may be good decision because others don't need to develop same functionality and are able to focus on the development of their flow. In this case, Node generator supports development of original node from existing function node.
+Node-RED users use function node to write simple handling using JavaScript.
+But sometimes they tend to add a lot of JavaScript code into function node when they gradually improve their flow with try and error style development.
+If the function node has fundamental functionality, reuse of function node for other Node-RED uses may be good decision because others don't need to develop same functionality and are able to focus on the development of their flow.
+In this case, Node generator supports development of original node from existing function node.
 
 #### (3) Reuse of subflow as original node (future functionality)
 
@@ -33,8 +40,184 @@ Simply, node generator command, node-red-nodegen converts to node the file which
 
 This documentation explains details of method to create node from two types of source file.
 
- - [How to create node from function node](#how-to-create-node-from-function-node)
  - [How to create node from Swagger definition](#how-to-create-node-from-swagger-definition)
+ - [How to create node from function node](#how-to-create-node-from-function-node)
+
+<a name="how-to-create-node-from-swagger-definition"></a>
+### How to create node from Swagger definition
+
+#### Module name
+Node generator uses "node-red-contrib-" as default prefix of module name.
+Therefore, module name is "node-red-contrib-lower-case" when node name is "lower-case".
+If you want to change the default module name, you can specify module name using --module or --prefix option.
+
+    node-red-nodegen ~/.node-red/lib/function/lower-case.js --module node-red-node-lower-case
+    node-red-nodegen ~/.node-red/lib/function/lower-case.js --prefix node-red-node
+
+#### Node name
+In the case of function node, node name in function node is used as generated node's name.
+If you want to change the default name, you can set node name using --name option.
+
+    node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
+
+#### Version
+As the default, the version of module is always "0.0.1".
+When you update the version of module, you need to specify --version option.
+Especially, when you publish the generated node on npm repository in the second time, the version option is specified to update the version of module.
+
+    node-red-nodegen ~/.node-red/lib/function/lower-case.js --version 0.0.2
+
+#### Keywords
+--keywords is useful option for keywords of module on npm repository.
+On npmjs.com website, visitors will search the module using the keywords.
+For example, if you want use "lower-case" as a keyword, you can specify the word using --keywords option.
+As the default, node generator uses "node-red-nodegen" as keyword.
+
+    node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case  
+
+To add more than two keywords, you can also use comma separated keywords.
+
+    node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function
+
+When "--keywords node-red" is specified, your node will be registered on flow library and you can install the node via Node-RED flow editor.
+
+    node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function,node-red
+
+#### Category
+On palette of Node-RED flow editor, generated node is in function category as the default. To change the category or use product name, you can use --category option.
+For example, the generated node which the following command outputs will be in "analysis" category on Node-RED flow editor.
+
+    node-red-nodegen ~/.node-red/lib/function/lower-case.js --category analysis
+
+#### Node icon
+Currently, node generator doesn't support --icon option to specify icon file for generated node.
+Therefore, you need to change icon file manually.
+(--icon option will be supported in the future version of node generator)
+Because the default icon file is in "icons/icon.png", you need to overwrite the icon file.
+
+    mv new-icon.png node-red-contrib-lower-case/icons/icon.png
+
+As official documentation, icon should be white on a transparent background.
+And icon size should be 20 x 30.
+
+#### Node color
+Current version of node generator doesn't also support --color option to specify color generated node.
+Because of that, you need to modify color setting of generated node manually.
+(--color option will be supported in the future version of node generator)
+
+    vi node-red-contrib-lower-case/node.html
+
+```html:
+<script type="text/javascript">
+    RED.nodes.registerType('lower-case',{
+        color:"#C0DEED",
+        category: 'function',
+        defaults: {
+            name: {value:""},
+        },
+        inputs:1,
+        outputs: 1,
+        icon: "icon.png",
+        label: function() {
+            return this.name || 'lower-case';
+        }
+    });
+</script>
+```
+
+"RED.nodes.registerType()" has color setting, "color:"#C0DEED"".
+To change the node's color, you need to change "#C0DEED" to other hexadecimal numbers which represent node's color.
+
+#### Node's information in info tab
+
+
+#### README
+To describe details of node, you need to write documentation in README.md file.
+The documentation will be used in npmjs web site if you publish your node on npmjs repository.
+Because node generator outputs template of README.md, you just modify the file.
+
+    vi node-red-contrib-lower-case/README.md
+
+```
+node-red-contrib-lower-case
+=====================
+
+Node-RED node for lower case
+
+Install
+-------
+
+Run the following command in your Node-RED user directory - typically `~/.node-red`
+
+        npm install node-red-contrib-lower-case
+```
+
+#### Test cases
+Test cases are the most important to maintain the quality of generated node in production use.
+Node generator outputs template file of test cases into the file, "test/node_spec.js" under generated directory.
+You need to modify two lines, (1) and (2) in the test case file.
+
+    vi node-red-contrib-lower-case/test/node_spec.js
+
+```JavaScript:
+    it('should have payload', function (done) {
+        var flow = [
+            { id: "n1", type: "lower-case", name: "lower-case", wires: [["n2"]] },
+            { id: "n2", type: "helper" }
+        ];
+        helper.load(node, flow, function () {
+            var n2 = helper.getNode("n2");
+            var n1 = helper.getNode("n1");
+            n2.on("input", function (msg) {
+                msg.should.have.property('payload', 'abcd'); // (2) define output message
+                done();
+            });
+            n1.receive({ payload: "AbCd" }); // (1) define input message
+        });
+    });
+```
+
+In this example, the generated node converts upper case characters to lower case characters.
+Therefore, input message is "AbCd" and output message is "abcd".
+You can run the test cases using "npm test" command under the generated directory.
+
+    cd node-red-contrib-lower-case
+    npm install
+    npm test
+
+#### Message catalogs
+As default, Node generator outputs template files of English, Japanese and Chinese languages.
+You can add these language messages of parameters into the files.
+
+vi node-red-contrib-swagger-petstore/locales/ja
+```
+{
+    "SwaggerPetstore": {
+        "label": {
+            "service": "サービス",
+            "method": "メソッド",
+            "host": "ホスト",
+            "header": "ヘッダ",
+            "value": "値",
+            "isQuery": "クエリ"
+        },
+        "status": {
+            "requesting": "要求中"
+        },
+        "parameters": {
+            "addPet": "addPet",
+            "body": "body",
+            "updatePet": "updatePet",
+            "findPetsByStatus": "findPetsByStatus",
+            ...
+            "optionalParameters": "任意項目"
+        }
+    }
+}
+```
+
+If your node doesn't support some languages, you can delete the language directory.
+(For example, delete "zh-CN" directory, if you don't want to use messages in Chinese language)
 
 <a name="how-to-create-node-from-function-node"></a>
 ### How to create node from function node
@@ -243,74 +426,3 @@ You can run the test cases using "npm test" command under the generated director
     cd node-red-contrib-lower-case
     npm install
     npm test
-
-<a name="how-to-create-node-from-swagger-definition"></a>
-### How to create node from Swagger definition
-
-#### Module name
-(Same as function node case)
-
-#### Node name
-(Same as function node case)
-
-#### Version
-As the default, the version of module is always "0.0.1".
-When you update the version of module, you need to specify --version option.
-Especially, when you publish the generated node on npm repository in the second time, the version option is specified to update the version of module.
-
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --version 0.0.2
-
-#### Keywords
-(Same as function node case)
-
-#### Category
-(Same as function node case)
-
-#### Node icon
-(Same as function node case)
-
-#### Node color
-(Same as function node case)
-
-#### Node's information in info tab
-
-
-#### README
-(Same as function node case)
-
-#### Test cases
-(Same as function node case)
-
-#### Message catalogs
-As default, Node generator outputs template files of English, Japanese and Chinese languages.
-You can add these language messages of parameters into the files.
-
-vi node-red-contrib-swagger-petstore/locales/ja
-```
-{
-    "SwaggerPetstore": {
-        "label": {
-            "service": "サービス",
-            "method": "メソッド",
-            "host": "ホスト",
-            "header": "ヘッダ",
-            "value": "値",
-            "isQuery": "クエリ"
-        },
-        "status": {
-            "requesting": "要求中"
-        },
-        "parameters": {
-            "addPet": "addPet",
-            "body": "body",
-            "updatePet": "updatePet",
-            "findPetsByStatus": "findPetsByStatus",
-            ...
-            "optionalParameters": "任意項目"
-        }
-    }
-}
-```
-
-If your node doesn't support some languages, you can delete the language directory.
-(For example, delete "zh-CN" directory, if you don't want to use messages in Chinese language)
