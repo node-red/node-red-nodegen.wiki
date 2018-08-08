@@ -85,7 +85,23 @@ If you want to change the default module name, you can specify module name using
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --prefix node-red-node
 
 #### Node name
-In the case of node generated from Swagger definition, node name in function node is used as generated node's name.
+In the case of node generated from Swagger definition, "info.title" value in Swagger definition is used as generated node's name. Node generator will replace upper case characters and spaces with hyphen to convert appropriate name for npm module and Node-RED node.
+
+```
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "...",
+    "version": "1.0.0",
+    "title": "Swagger Petstore",  <- Node generator converts the value to "swagger-petstore" and uses it as node name.
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+```
+
+
 If you want to change the default name, you can set node name using --name option.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
