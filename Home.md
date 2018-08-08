@@ -291,22 +291,23 @@ If Swagger definition doesn't contain host name in "info" value, you need to wri
             var n1 = helper.getNode('n1');
             n3.on('input', function (msg) {
                 try {
-                    msg.should.have.property('payload', '<output message>'); // (3) define output message
+                    msg.should.have.property('payload', { "id": 4513 }); // (3) define output message
                     done();
                 } catch (e) {
                     done(e);
                 }
             });
-            n1.receive({ payload: '<input message>' }); // (2) define input message
+            n1.receive({ payload: { "id": 4513 } }); // (2) define input message
         });
     });
 ```
 
-In this example, the generated node converts upper case characters to lower case characters.
-Therefore, input message is "AbCd" and output message is "abcd".
+In this example, the generated node send data, "{ "id": 4513 }" to pet store REST API.
+And then, REST API returns same data, "{ "id": 4513 }".
+Therefore, input and output messages are same.
 You can run the test cases using "npm test" command under the generated directory.
 
-    cd node-red-contrib-lower-case
+    cd node-red-contrib-swagger-petstore
     npm install
     npm test
 
