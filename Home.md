@@ -528,7 +528,9 @@ You need to modify the template along with your node.
 </script>
 ```
 
-In the template, there are summary of node and three sections. Inputs section has properties information of inputted messages. Outputs section has properties explanation of outputted messages. Details section will contain additional information of the generated node.
+In the template, there are summary of node and three sections.
+Inputs section has properties information of inputted messages.
+Outputs section has properties explanation of outputted messages. Details section will contain additional information of the generated node.
 
 #### README
 To describe details of node, you need to write documentation in README.md file.
