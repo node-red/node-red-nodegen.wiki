@@ -75,6 +75,36 @@ The following documentations explains details of method to create node from two 
 
 <a name="how-to-create-node-from-swagger-definition"></a>
 ## How to create node from Swagger definition
+You can specify URL or file path of Swagger definition as the first argument of node-red-nodegen command.
+
+(1) Generate node using node-red-nodegen command
+
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json
+
+Node-RED users typically import generated node to pallet of Node-RED flow editor using the additional procedures.
+
+(2) Change directory to generated node's directory
+
+    cd node-red-contrib-swagger-petstore
+
+(3) Prepare symbolic link
+
+    sudo npm link
+
+(4) Change directory to Node-RED home directory (Typically, Node-RED home directory is ".node-red" under home directory)
+
+    cd ~/.node-red
+
+(5) Create symbolic link
+
+    npm link node-red-contrib-swagger-petstore
+
+(6) Start Node-RED
+
+    node-red
+
+After starting Node-RED, you can see generated node on palette of Node-RED flow editor.
+If you want to customize generated node, the following instructions will be helpful.
 
 #### Module name
 Node generator uses "node-red-contrib-" as default prefix of module name.
