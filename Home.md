@@ -433,7 +433,7 @@ If you want to change the default name, you can set node name using --name optio
 #### Version
 As the default, the version of module is always "0.0.1".
 When you update the version of module, you need to specify --version option.
-Especially, when you publish the generated node on flow library in the second time, the version option is specified to update the version of module.
+Especially, when you publish the generated node to flow library in the second time, the --version option need to be specified to update the version of module.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --version 0.0.2
 
