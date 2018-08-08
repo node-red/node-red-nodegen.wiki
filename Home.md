@@ -44,7 +44,7 @@ This documentation explains details of method to create node from two types of s
  - [How to create node from function node](#how-to-create-node-from-function-node)
 
 <a name="how-to-create-node-from-swagger-definition"></a>
-### How to create node from Swagger definition
+## How to create node from Swagger definition
 
 #### Module name
 Node generator uses "node-red-contrib-" as default prefix of module name.
@@ -220,7 +220,7 @@ If your node doesn't support some languages, you can delete the language directo
 (For example, delete "zh-CN" directory, if you don't want to use messages in Chinese language)
 
 <a name="how-to-create-node-from-function-node"></a>
-### How to create node from function node
+## How to create node from function node
 After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
 Because node generator uses function node name as generated node's name, it's better to input node name before exporting the function node.
 Node-RED saves the js file to the directory, "<Home directory>/.node-red/lib/functions/".
