@@ -170,8 +170,8 @@ Because the default icon file is in "icons/icon.png", you need to overwrite the 
 
     mv new-icon.png node-red-contrib-swagger-petstore/icons/icon.png
 
-As official documentation, icon should be white on a transparent background.
-And icon size should be 20 x 30.
+As official documentation explains, icon should have white on a transparent background.
+And icon size should also be 20 x 30.
 
 #### Node color
 Current version of node generator doesn't also support --color option to specify color generated node.
