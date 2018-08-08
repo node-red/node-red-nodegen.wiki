@@ -156,7 +156,8 @@ When "--keywords node-red" is specified, your node will be registered on flow li
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --keywords petstore,petshop,node-red
 
 #### Category
-On palette of Node-RED flow editor, generated node is in function category as the default. To change the category or use product name, you can use --category option.
+On palette of Node-RED flow editor, generated node is in function category as the default.
+To change the category or use product name, you can use --category option.
 For example, the generated node which the following command outputs will be in "analysis" category on Node-RED flow editor.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --category analysis
