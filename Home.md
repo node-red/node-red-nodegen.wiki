@@ -347,6 +347,7 @@ As default, Node generator outputs template files of English, Japanese and Chine
 You can add these language messages of parameters into the files.
 
 vi node-red-contrib-swagger-petstore/locales/ja
+
 ```
 {
     "SwaggerPetstore": {
