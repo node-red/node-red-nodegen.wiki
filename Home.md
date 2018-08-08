@@ -93,7 +93,7 @@ Node generator will replace upper case characters and spaces with hyphen to conv
 {
   "swagger": "2.0",
   "info": {
-    "description": "...",
+    "description": "This is a sample server Petstore server.",
     "version": "1.0.0",
     "title": "Swagger Petstore",  <- Node generator converts this value to "swagger-petstore" and uses it as node name.
     "license": {
@@ -120,7 +120,7 @@ As the default, Node generator uses "info.version" value as the module version.
 {
   "swagger": "2.0",
   "info": {
-    "description": "...",
+    "description": "This is a sample server Petstore server.",
     "version": "1.0.0",  <- Node generator uses this version number as the module version.
     "title": "Swagger Petstore",
     "license": {
@@ -159,15 +159,15 @@ When "--keywords node-red" is specified, your node will be registered on flow li
 On palette of Node-RED flow editor, generated node is in function category as the default. To change the category or use product name, you can use --category option.
 For example, the generated node which the following command outputs will be in "analysis" category on Node-RED flow editor.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --category analysis
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json --category analysis
 
 #### Node icon
 Currently, node generator doesn't support --icon option to specify icon file for generated node.
 Therefore, you need to change icon file manually.
-(--icon option will be supported in the future version of node generator)
+(--icon option will be supported in the future version of Node generator)
 Because the default icon file is in "icons/icon.png", you need to overwrite the icon file.
 
-    mv new-icon.png node-red-contrib-lower-case/icons/icon.png
+    mv new-icon.png node-red-contrib-swagger-petstore/icons/icon.png
 
 As official documentation, icon should be white on a transparent background.
 And icon size should be 20 x 30.
@@ -175,33 +175,73 @@ And icon size should be 20 x 30.
 #### Node color
 Current version of node generator doesn't also support --color option to specify color generated node.
 Because of that, you need to modify color setting of generated node manually.
-(--color option will be supported in the future version of node generator)
+(--color option will be supported in the future version of Node generator)
 
-    vi node-red-contrib-lower-case/node.html
+    vi node-red-contrib-swagger-petstore/node.html
 
 ```html:
 <script type="text/javascript">
-    RED.nodes.registerType('lower-case',{
-        color:"#C0DEED",
+    RED.nodes.registerType('swagger-petstore', {
         category: 'function',
+        color: '#89bf04',    <- Change this value if you want to change node color.
         defaults: {
-            name: {value:""},
-        },
-        inputs:1,
-        outputs: 1,
-        icon: "icon.png",
-        label: function() {
-            return this.name || 'lower-case';
-        }
-    });
-</script>
+            method: { value: "" },
+            ...
 ```
 
 "RED.nodes.registerType()" has color setting, "color:"#C0DEED"".
 To change the node's color, you need to change "#C0DEED" to other hexadecimal numbers which represent node's color.
 
 #### Node's information in info tab
+Node generator automatically generates node's information in info tab using following values in Swagger definition.
 
+- info.description : Node summary
+- paths.[path].[http method].summary : Method summary
+- paths.[path].[http method].operationId : Method name
+
+##### Example of swagger definition
+```
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "This is a sample server Petstore server.",  <- Node generator uses this value as the node description.
+    "version": "1.0.0",
+    "title": "Swagger Petstore",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+  "host": "petstore.swagger.io",
+  "basePath": "/v2",
+  ...
+  "paths": {
+    "/pet": {
+      "post": {
+        "tags": [
+          "pet"
+        ],
+        "summary": "Add a new pet to the store",  <- Node generator uses this value as the method description.
+        "description": "",
+        "operationId": "addPet",  <- Node generator uses this value as the method name.
+  ...
+}
+```
+
+    vi node-red-contrib-swagger-petstore/node.html
+
+```html:
+<script type="text/x-red" data-help-name="swagger-petstore">
+
+    <p>This is a sample server Petstore server.</p>
+    <h2>Methods</h2>
+        <h3>addPet</h3>
+        <h4>Add a new pet to the store</h4>
+        ...
+        <h3>deleteUser</h3>
+        <h4>This can only be done by the logged in user.</h4>
+</script>
+```
 
 #### README
 To describe details of node, you need to write documentation in README.md file.
@@ -377,7 +417,7 @@ For example, the generated node which the following command outputs will be in "
 #### Node icon
 Currently, node generator doesn't support --icon option to specify icon file for generated node.
 Therefore, you need to change icon file manually.
-(--icon option will be supported in the future version of node generator)
+(--icon option will be supported in the future version of Node generator)
 Because the default icon file is in "icons/icon.png", you need to overwrite the icon file.
 
     mv new-icon.png node-red-contrib-lower-case/icons/icon.png
@@ -388,7 +428,7 @@ And icon size should be 20 x 30.
 #### Node color
 Current version of node generator doesn't also support --color option to specify color generated node.
 Because of that, you need to modify color setting of generated node manually.
-(--color option will be supported in the future version of node generator)
+(--color option will be supported in the future version of Node generator)
 
     vi node-red-contrib-lower-case/node.html
 
