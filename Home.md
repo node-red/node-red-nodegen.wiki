@@ -13,7 +13,7 @@ There are four types of use case for Node generator.
 http request node can easily connect to cloud services via REST API. 
 But in terms of marketing, instead of http request node, original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to usability.
 In general, cloud service providers publish Swagger definition with REST API for users to test it on Swagger UI.
-Node generator uses the Swagger definition to create nodes for connection to cloud service.
+Node generator uses this Swagger definition to create nodes for connection to cloud service.
 Therefore, cloud service providers are able to release their original nodes without node development cost.
 
 #### (2) Reuse of function node as original node
