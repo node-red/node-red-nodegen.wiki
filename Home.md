@@ -9,7 +9,7 @@ Node-RED is useful for rapid development without coding using existing nodes on 
 
 (2) Reuse of function node as original node
 
-(3) Reuse of subflow as original node
+(3) Reuse of subflow as original node (future functionality)
 
 (4) Connection to devices (future functionality)
 
@@ -35,7 +35,7 @@ Therefore, you need to specify the directory and file path as the argument of co
 
 (1) Export function node as js file
 
-![Export function node](https://raw.githubusercontent.com/kazuhitoyokoi/node-red-nodegen/master-adddocs/docs/library.png)
+![Export function node](https://raw.githubusercontent.com/node-red/node-red-nodegen/master/docs/library.png)
 
 (2) Generate node using node-red-nodegen command
 
