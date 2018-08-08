@@ -36,6 +36,25 @@ Currently, there are [a slide](https://github.com/w3c/wot/blob/master/plugfest/2
 
 ## Generated files which node package contains
 
+    - node.js
+    - node.html
+    - icons
+       |-icon.png
+    - package.json
+    - README.md
+    - LICENSE
+    - test
+       |-node_spec.js
+    - locales
+       \-en-US
+          \-node.json
+       \-ja
+          \-node.json
+       \-zh-CN
+          \-node.json
+       \-de-DE
+          \-node.json
+
 - JavaScript file
 - HTML file
 - Icon file
