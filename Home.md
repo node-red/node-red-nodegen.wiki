@@ -195,8 +195,8 @@ To change the node's color, you need to change "#C0DEED" to other hexadecimal nu
 #### Node's information in info tab
 Node generator automatically generates node's information in info tab using following values in Swagger definition.
 
-- info.description : Node summary
-- paths.[path].[http method].summary : Method summary
+- info.description : Node description
+- paths.[path].[http method].summary : Method description
 - paths.[path].[http method].operationId : Method name
 
 ##### Example of swagger definition
@@ -228,15 +228,17 @@ Node generator automatically generates node's information in info tab using foll
 }
 ```
 
+If you wants to modify node information in info tab, you can manually edit node's HTML file at the end of section.
+
     vi node-red-contrib-swagger-petstore/node.html
 
 ```html:
 <script type="text/x-red" data-help-name="swagger-petstore">
 
-    <p>This is a sample server Petstore server.</p>
+    <p>This is a sample server Petstore server.</p>   <- Modify the node description
     <h2>Methods</h2>
-        <h3>addPet</h3>
-        <h4>Add a new pet to the store</h4>
+        <h3>addPet</h3>                               <- Modify the method name
+        <h4>Add a new pet to the store</h4>           <- Modify the method description
         ...
         <h3>deleteUser</h3>
         <h4>This can only be done by the logged in user.</h4>
@@ -248,43 +250,54 @@ To describe details of node, you need to write documentation in README.md file.
 The documentation will be used in flow library web site if you publish your node on flow library.
 Because node generator outputs template of README.md, you just modify the file.
 
-    vi node-red-contrib-lower-case/README.md
+    vi node-red-contrib-swagger-petstore/README.md
 
 ```
-node-red-contrib-lower-case
+node-red-contrib-swagger-petstore
 =====================
 
-Node-RED node for lower case
+Node-RED node for swagger-petstore
+
+This is a sample server Petstore server.
 
 Install
 -------
 
 Run the following command in your Node-RED user directory - typically `~/.node-red`
 
-        npm install node-red-contrib-lower-case
+        npm install node-red-contrib-swagger-petstore
 ```
 
 #### Test cases
 Test cases are the most important to maintain the quality of generated node in production use.
 Node generator outputs template file of test cases into the file, "test/node_spec.js" under generated directory.
-You need to modify two lines, (1) and (2) in the test case file.
+You need to modify three lines, (1),(2) and (3) in the test case file.
+If Swagger definition doesn't contain host name in "info" value, you need to write host name as (4) in each test case manually.
 
-    vi node-red-contrib-lower-case/test/node_spec.js
+    vi node-red-contrib-swagger-petstore/test/node_spec.js
 
 ```JavaScript:
-    it('should have payload', function (done) {
+    it('should handle addPet()', function (done) {
         var flow = [
-            { id: "n1", type: "lower-case", name: "lower-case", wires: [["n2"]] },
-            { id: "n2", type: "helper" }
+            { id: 'n1', type: 'swagger-petstore', name: 'swagger-petstore',
+                method: 'addPet',
+                addPet_body: '<node property>', // (1) define node properties
+                wires: [['n3']]
+            },
+            { id: 'n3', type: 'helper' }
         ];
         helper.load(node, flow, function () {
-            var n2 = helper.getNode("n2");
-            var n1 = helper.getNode("n1");
-            n2.on("input", function (msg) {
-                msg.should.have.property('payload', 'abcd'); // (2) define output message
-                done();
+            var n3 = helper.getNode('n3');
+            var n1 = helper.getNode('n1');
+            n3.on('input', function (msg) {
+                try {
+                    msg.should.have.property('payload', '<output message>'); // (3) define output message
+                    done();
+                } catch (e) {
+                    done(e);
+                }
             });
-            n1.receive({ payload: "AbCd" }); // (1) define input message
+            n1.receive({ payload: '<input message>' }); // (2) define input message
         });
     });
 ```
