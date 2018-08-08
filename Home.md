@@ -5,7 +5,7 @@ Using this tool, node developers can dramatically reduce their time to implement
 
 ## Use cases
 Node-RED is useful for rapid development without coding using existing nodes on flow library.
-On the other hand, once Node-RED users develop their original nodes to realize custom processing, JavaScript coding will be time consuming task.
+On the other hand, once Node-RED users develop their original nodes to realize custom processing, JavaScript and HTML coding will be time consuming task.
 To solve the problem, Node generator generates original node without coding and packages it.
 There are four types of use case for Node generator.
 
@@ -23,6 +23,11 @@ If this function node has fundamental functionality, reuse of the function node 
 In this case, Node generator supports development of original node from existing function node.
 
 #### (3) Reuse of subflow as original node (future functionality)
+In terms of reuse, the unit of subflow is suitable for sharing with other Node-RED users.
+In the future, Node generator will support functionality for creating original node from subflow.
+Node-RED users can encapsulate their flow as original nodes.
+For example, both template node which has authentication header and http request node which has URL is a typical pair which a lot of Node-RED users use to connect to cloud services.
+Node generator can generate original nodes from subflow which has the flow. And they can easily share them with other Node-RED users via npm repository.
 
 #### (4) Connection to devices (future functionality)
 Web of Things (WoT) is standard specification to connect IoT devices.
