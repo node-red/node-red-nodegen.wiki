@@ -12,9 +12,9 @@ There are four types of use case for Node generator.
 #### (1) Connection to cloud services
 
 #### (2) Reuse of function node as original node
-Node-RED users use function node to write simple handling using JavaScript.
-But sometimes they tend to add a lot of JavaScript code into function node when they gradually improve their flow with try and error style development.
-If the function node has fundamental functionality, reuse of function node for other Node-RED uses may be good decision because others don't need to develop same functionality and are able to focus on the development of their flow.
+Node-RED users use function node to write simple handling with JavaScript code.
+But sometimes they tend to add many JavaScript codes into function node when they gradually improve their flow with try and error style development.
+If this function node has fundamental functionality, reuse of the function node for other Node-RED users will be the best decision because other users don't need to create same functionality and are able to concentrate on the development of their other flow.
 In this case, Node generator supports development of original node from existing function node.
 
 #### (3) Reuse of subflow as original node (future functionality)
