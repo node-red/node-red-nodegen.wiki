@@ -12,8 +12,8 @@ There are four types of use case for Node generator.
 #### (1) Connection to cloud services
 http request node can easily connect to cloud services via REST API. 
 But in terms of marketing, original node for the cloud services will be effective to increase the number of users because specific node properties, node information and documents will contribute to usability.
-In general, cloud service providers publish swagger definition with REST API for users to test it on Swagger UI.
-Node generator uses the swagger definition to create nodes for connection to cloud service.
+In general, cloud service providers publish Swagger definition with REST API for users to test it on Swagger UI.
+Node generator uses the Swagger definition to create nodes for connection to cloud service.
 Therefore, cloud service providers are able to release their original nodes without node development cost.
 
 #### (2) Reuse of function node as original node
@@ -58,6 +58,11 @@ After generating the node, Node-RED users can install it to local Node-RED envir
           \-node.json <- Message catalog for German language
 
 ## How to use Node generator
+To install Node generator to local environment, users need to input the following "npm install" command on command prompt (Windows) or terminal (macOS/Linux).
+Because the command needs root permission, "sudo" is required before "npm install" command on macOS or Linux environment.
+
+    npm install -g node-red-nodegen
+
 Current version of node generator supports function node and Swagger definition as source file.
 Simply, node generator command, node-red-nodegen converts to node the file which is specified in argument of command as follows.
 
@@ -73,14 +78,14 @@ This documentation explains details of method to create node from two types of s
 
 #### Module name
 Node generator uses "node-red-contrib-" as default prefix of module name.
-Therefore, module name is "node-red-contrib-lower-case" when node name is "lower-case".
+Therefore, module name is "node-red-contrib-swagger-petstore" when node name is "swagger-petstore".
 If you want to change the default module name, you can specify module name using --module or --prefix option.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --module node-red-node-lower-case
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --prefix node-red-node
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json --module node-red-node-swagger-petstore
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json --prefix node-red-node
 
 #### Node name
-In the case of function node, node name in function node is used as generated node's name.
+In the case of node generated from Swagger definition, node name in function node is used as generated node's name.
 If you want to change the default name, you can set node name using --name option.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
