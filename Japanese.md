@@ -347,7 +347,7 @@ Swagger定義に "info"値にホスト名が含まれていない場合は、各
 デフォルトでは、ノードジェネレータは英語、日本語、中国語のテンプレートファイルを出力します。
 これらのパラメータの言語メッセージをファイルに追加することができます。
 
-vi node-red-contrib-swagger-petstore/locales/ja
+    vi node-red-contrib-swagger-petstore/locales/ja
 
 ```
 {
