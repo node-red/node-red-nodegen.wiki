@@ -348,6 +348,7 @@ Swagger定義に "info"値にホスト名が含まれていない場合は、各
 これらのパラメータの言語メッセージをファイルに追加することができます。
 
 vi node-red-contrib-swagger-petstore/locales/ja
+
 ```
 {
     "SwaggerPetstore": {
