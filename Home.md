@@ -174,7 +174,7 @@ As official documentation explains, icon should have white on a transparent back
 And icon size should also be 20 x 30.
 
 #### Node color
-Current version of node generator doesn't also support --color option to specify color generated node.
+Current version of node generator doesn't also support --color option to specify color of the generated node.
 Because of that, you need to modify color setting of generated node manually.
 (--color option will be supported in the future version of Node generator)
 
