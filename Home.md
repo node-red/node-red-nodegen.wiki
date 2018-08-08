@@ -533,7 +533,7 @@ Inputs section has properties information of inputted messages.
 Outputs section has properties explanation of outputted messages. Details section will contain additional information of the generated node.
 
 #### README
-To describe details of node, you need to write documentation in README.md file.
+To explain details of node, you need to write documentation in README.md file.
 The documentation will be used in flow library web site if you publish your node on flow library.
 Because node generator outputs template of README.md, you just modify the file.
 
