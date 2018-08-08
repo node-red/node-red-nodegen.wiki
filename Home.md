@@ -3,17 +3,27 @@ Node generator
 Node generator is command line tool to generate Node-RED node modules from a number of different sources including Swagger specification and function node's source. Using this tool, node developers can dramatically reduce their time to implement Node-RED node modules.
 
 ## Use cases
-Node-RED is useful for rapid development without coding using existing nodes on flow library. On the other hand, once Node-RED developers develop their original nodes to realize custom processing, JavaScript coding will be time consuming task. To solve the problem, Node generator generates original node without coding and packages it. There are four types of use case for Node generator.
+Node-RED is useful for rapid development without coding using existing nodes on flow library. On the other hand, once Node-RED users develop their original nodes to realize custom processing, JavaScript coding will be time consuming task. To solve the problem, Node generator generates original node without coding and packages it. There are four types of use case for Node generator.
 
-(1) Connection to cloud services
+#### (1) Connection to cloud services
 
-(2) Reuse of function node as original node
+#### (2) Reuse of function node as original node
+Node-RED users use function node to write simple handling using JavaScript. But sometimes they tend to add a lot of JavaScript code into function node when they gradually improve their flow with try and error style development. If the function node has fundamental functionality, reuse of function node for other Node-RED uses may be good decision because others don't need to develop same functionality and are able to focus on the development of their flow. In this case, Node generator supports development of original node from existing function node.
 
-(3) Reuse of subflow as original node (future functionality)
+#### (3) Reuse of subflow as original node (future functionality)
 
-(4) Connection to devices (future functionality)
+#### (4) Connection to devices (future functionality)
 
-## 
+## Generated files 
+
+- JavaScript file
+- HTML file
+- Icon file
+- package.json
+- README.md
+- LICENSE
+- Test case templates
+- Message catalogs
 
 ## How to use
 Current version of node generator supports function node and Swagger definition as source file.
@@ -271,7 +281,7 @@ Especially, when you publish the generated node on npm repository in the second 
 #### Test cases
 (Same as function node case)
 
-#### Internationalization
+#### Message catalogs
 As default, Node generator outputs template files of English, Japanese and Chinese languages.
 You can add these language messages of parameters into the files.
 
