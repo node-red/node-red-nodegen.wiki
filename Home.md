@@ -59,7 +59,7 @@ After generating the node, Node-RED users can install it to local Node-RED envir
 
 ## How to use Node generator
 To install Node generator to local environment, users need to input the following "npm install" command on command prompt (Windows) or terminal (macOS/Linux).
-Because the command needs root permission, "sudo" is required before "npm install" command on macOS or Linux environment.
+Because the command execution needs root permission, "sudo" is required before "npm install" command on macOS or Linux environment.
 
     npm install -g node-red-nodegen
 
