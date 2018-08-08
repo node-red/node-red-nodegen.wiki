@@ -26,7 +26,7 @@ In this case, Node generator supports development of original node from existing
 
 #### (4) Connection to devices (future functionality)
 
-## Generated files 
+## Generated files which node package contains
 
 - JavaScript file
 - HTML file
@@ -37,7 +37,7 @@ In this case, Node generator supports development of original node from existing
 - Test case templates
 - Message catalogs
 
-## How to use
+## How to use Node generator
 Current version of node generator supports function node and Swagger definition as source file.
 Simply, node generator command, node-red-nodegen converts to node the file which is specified in argument of command as follows.
 
