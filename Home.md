@@ -1,6 +1,6 @@
 Node generator
 ----
-Node generator is command line tool to generate Node-RED node modules from a number of different sources including Swagger specification and function node's source.
+Node generator is command line tool to generate Node-RED node modules from several various sources including Swagger specification and function node's source.
 Using this tool, node developers can dramatically reduce their time to implement Node-RED node modules.
 
 ## Use cases
