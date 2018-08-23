@@ -37,6 +37,22 @@ Web of Things（WoT）は、IoTデバイスを接続するための標準仕様�
 ノードジェネレータはWeb of Thingsの記述から独自のノードを開発することを支援します。
 現在のところ、GitHub上にプロトタイプ実装の[スライド](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/images/Plugfest-Bundang-WoT.pdf)と[スクリーンショット](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/result-hitachi.md)があります。
 
+## ノードジェネレータの使い方
+ノードジェネレータをローカル環境にインストールするには、コマンドプロンプト（Windows）またはターミナル（macOS / Linux）で次の「npm install」コマンドを入力します。
+コマンド実行にはroot権限が必要なため、macOSまたはLinux環境では "npm install"コマンドの前に "sudo"が必要です。
+
+    npm install -g node-red-nodegen
+
+ノードジェネレータの現在のバージョンは、functionノードとSwagger定義をソースファイルとしてサポートしています。
+ノードジェネレータのコマンド、node-red-nodegenは、以下のようにコマンドの引数で指定されたファイルをノードに変換します。
+
+    node-red-nodegen <source file> -> コマンドツールは、ソースファイルからノードを出力します
+
+以降のドキュメントでは、2種類のソースファイルからノードを生成する方法の詳細について説明します。
+
+ - [Swagger定義からノードを生成する方法](#how-to-create-node-from-swagger-definition)
+ - [functionノードからノードを生成する方法](#how-to-create-node-from-function-node)
+
 ## ノードパッケージに含まれる生成ファイル
 ノードジェネレータによって自動生成されるノードパッケージの典型的なディレクトリ構造は以下の通りです。
 Node-REDユーザは、自動生成されたノードをローカルNode-RED環境にインストールしたり、追加開発なくフローライブラリに公開したりできます。
@@ -59,22 +75,6 @@ Node-REDユーザは、自動生成されたノードをローカルNode-RED環�
           |-node.json <- 日本語のメッセージカタログ
        |-de-DE
           |-node.json <- ドイツ語のメッセージカタログ
-
-## ノードジェネレータの使い方
-ノードジェネレータをローカル環境にインストールするには、コマンドプロンプト（Windows）またはターミナル（macOS / Linux）で次の「npm install」コマンドを入力します。
-コマンド実行にはroot権限が必要なため、macOSまたはLinux環境では "npm install"コマンドの前に "sudo"が必要です。
-
-    npm install -g node-red-nodegen
-
-ノードジェネレータの現在のバージョンは、functionノードとSwagger定義をソースファイルとしてサポートしています。
-ノードジェネレータのコマンド、node-red-nodegenは、以下のようにコマンドの引数で指定されたファイルをノードに変換します。
-
-    node-red-nodegen <source file> -> コマンドツールは、ソースファイルからノードを出力します
-
-以降のドキュメントでは、2種類のソースファイルからノードを生成する方法の詳細について説明します。
-
- - [Swagger定義からノードを生成する方法](#how-to-create-node-from-swagger-definition)
- - [functionノードからノードを生成する方法](#how-to-create-node-from-function-node)
 
 <a name="how-to-create-node-from-swagger-definition"></a>
 ## Swagger定義からノードを生成する方法
