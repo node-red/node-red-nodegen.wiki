@@ -378,7 +378,6 @@ When you want to support internationalization of node properties, you need to ad
 If your node does not support some languages, you can delete the language directory.
 (For example, delete "zh-CN" directory, if you do not want to support Chinese language)
 
-<a name="how-to-create-node-from-function-node"></a>
 ## How to create node from function node
 After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
 Because node generator uses function node name as generated node's name, it is better to input node name before exporting the function node.
