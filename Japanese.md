@@ -167,8 +167,9 @@ Swagger定義から生成されたノードの場合、Swagger定義の "info.ti
 }
 ```
 
-Swagger定義のバージョンをインクリメントせずにモジュールのバージョンを更新する場合は、--versionオプションを指定する必要があります。
-特に、生成されたノードを2回目にフローライブラリに公開する場合、--versionオプションを指定してモジュールのバージョンを更新する必要があります。
+Swagger定義のバージョン番号をインクリメントせずにモジュールのバージョン番号を更新する場合は、--versionオプションを指定する必要があります。
+特に、"npm publish"コマンドを使用して、以前公開したモジュールと同じバージョン番号を持つモジュールを公開すると、競合エラーが発生します。
+この場合、モジュールのバージョン番号を更新するには、--versionオプションを指定する必要があります。
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --version 0.0.2
 
@@ -217,7 +218,7 @@ Node-REDフローエディタのパレットでは、生成されたノードは
 <script type="text/javascript">
     RED.nodes.registerType('swagger-petstore', {
         category: 'function',
-        color: '#89bf04',    <- Change this value if you want to change node color.
+        color: '#89bf04',    <- ノードの色を変更する場合は、この値を変更します。
         defaults: {
             method: { value: "" },
             ...
@@ -229,16 +230,16 @@ Node-REDフローエディタのパレットでは、生成されたノードは
 #### 情報タブ内のノードの情報
 ノードジェネレータは、Swagger定義の次の値を使用して、情報タブにノードの情報を自動的に生成します。
 
-- info.description : Node description
-- paths.[path].[http method].summary : Method description
-- paths.[path].[http method].operationId : Method name
+- info.description : ノードの説明
+- paths.[path].[http method].summary : メソッドの説明
+- paths.[path].[http method].operationId : メソッド名
 
 ##### Swagger定義の例
 ```
 {
   "swagger": "2.0",
   "info": {
-    "description": "This is a sample server Petstore server.",  <- Node generator uses this value as the node description.
+    "description": "This is a sample server Petstore server.",  <- ノードジェネレータは、この値をノードの説明として使用します。
     "version": "1.0.0",
     "title": "Swagger Petstore",
     "license": {
@@ -255,24 +256,24 @@ Node-REDフローエディタのパレットでは、生成されたノードは
         "tags": [
           "pet"
         ],
-        "summary": "Add a new pet to the store",  <- Node generator uses this value as the method description.
+        "summary": "Add a new pet to the store",  <- ノードジェネレータは、この値をメソッドの説明として使用します。
         "description": "",
-        "operationId": "addPet",  <- Node generator uses this value as the method name.
+        "operationId": "addPet",  <- ノードジェネレータはこの値をメソッド名として使用します。
   ...
 }
 ```
 
-情報タブのノード情報を変更する場合は、手動でノードのHTMLファイルの最後のセクションを編集します。
+情報タブのノード情報を変更したい場合は、手動でノードのHTMLファイルの最後のセクションを編集します。
 
     vi node-red-contrib-swagger-petstore/node.html
 
 ```html:
 <script type="text/x-red" data-help-name="swagger-petstore">
 
-    <p>This is a sample server Petstore server.</p>   <- Modify the node description
+    <p>This is a sample server Petstore server.</p>   <- ノードの説明を変更する
     <h2>Methods</h2>
-        <h3>addPet</h3>                               <- Modify the method name
-        <h4>Add a new pet to the store</h4>           <- Modify the method description
+        <h3>addPet</h3>                               <- メソッド名を変更する
+        <h4>Add a new pet to the store</h4>           <- メソッドの説明を変更する
         ...
         <h3>deleteUser</h3>
         <h4>This can only be done by the logged in user.</h4>
@@ -305,8 +306,8 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 #### テストケース
 テストケースは、本番環境で利用するノードの品質を維持するために最も重要です。
 ノードジェネレータは、生成されたディレクトリの下にあるファイル "test/node_spec.js"にテストケースのテンプレートファイルを出力します。
-テストケースファイルでは、（1）、（2）、（3）の3行を変更する必要があります。
-Swagger定義に "info"値にホスト名が含まれていない場合は、各テストケースに手動でホスト名を（4）に記述する必要があります。
+テストケースファイルでは、以下の（1）、（2）、（3）の3行を変更する必要があります。
+もし、Swagger定義の "info"値にホスト名が含まれていない場合は、各テストケースに手動でホスト名を（4）に記述する必要があります。
 
     vi node-red-contrib-swagger-petstore/test/node_spec.js
 
@@ -315,7 +316,7 @@ Swagger定義に "info"値にホスト名が含まれていない場合は、各
         var flow = [
             { id: 'n1', type: 'swagger-petstore', name: 'swagger-petstore',
                 method: 'addPet',
-                addPet_body: '<node property>', // (1) define node properties
+                addPet_body: '<node property>', // (1) ノードのプロパティを定義する
                 wires: [['n3']]
             },
             { id: 'n3', type: 'helper' }
@@ -325,13 +326,13 @@ Swagger定義に "info"値にホスト名が含まれていない場合は、各
             var n1 = helper.getNode('n1');
             n3.on('input', function (msg) {
                 try {
-                    msg.should.have.property('payload', { "id": 4513 }); // (3) define output message
+                    msg.should.have.property('payload', { "id": 4513 }); // (3) 出力メッセージを定義する
                     done();
                 } catch (e) {
                     done(e);
                 }
             });
-            n1.receive({ payload: { "id": 4513 } }); // (2) define input message
+            n1.receive({ payload: { "id": 4513 } }); // (2) 入力メッセージを定義する
         });
     });
 ```
@@ -339,15 +340,15 @@ Swagger定義に "info"値にホスト名が含まれていない場合は、各
 この例では、生成されたノードはペットストアのREST APIにデータ"{ "id": 4513 }"を送信します。
 そして、REST APIは同じデータ"{ "id": 4513 }"を返します。
 従って、入力メッセージと出力メッセージは同じです。
-生成されたディレクトリの下で "npm test"コマンドを使用してテストケースを実行できます。
+テストケースを実行したい場合は、ノードが生成されたディレクトリの下で"npm test"コマンドを実行します。
 
     cd node-red-contrib-swagger-petstore
     npm install
     npm test
 
 #### メッセージカタログ
-デフォルトでは、ノードジェネレータは英語、日本語、中国語のテンプレートファイルを出力します。
-これらのパラメータの言語メッセージをファイルに追加できます。
+デフォルトでは、ノードジェネレータは英語、日本語、中国語、ドイツ語のテンプレートファイルを出力します。
+ノードプロパティの多言語対応をしたい場合は、パラメータの言語メッセージをこれらのファイルに追加します。
 
     vi node-red-contrib-swagger-petstore/locales/ja
 
@@ -377,15 +378,15 @@ Swagger定義に "info"値にホスト名が含まれていない場合は、各
 }
 ```
 
-ノードが一部の言語をサポートしない場合は、言語ディレクトリを削除できます。
-（例えば、中国語でメッセージを使用したくない場合は、「zh-CN」ディレクトリを削除してください）
+ノードが一部の言語をサポートしない場合は、言語ディレクトリを削除します。
+（例えば、中国語をサポートしたくない場合は、「zh-CN」ディレクトリごと削除してください）
 
 <a name="how-to-create-node-from-function-node"></a>
 ## functionノードからノードを生成する方法
 functionノードにJavaScriptコードを記述した後、functionノードの "ライブラリへ保存..."メニューを使用して、JavaScriptコードをjsファイルとして書き出します。
 ノードジェネレータはfunctionノード名を生成ノードの名前として使用するため、functionノードをエクスポートする前にノード名を入力する方がよいでしょう。
 Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディレクトリに保存します。
-従って、ディレクトリとファイルパスをコマンドラインの引数として指定する必要があります。
+従って、このディレクトリとファイルパスをコマンドラインの引数として指定する必要があります。
 
 (1) functionノードをjsファイルとしてエクスポートする
 
@@ -429,15 +430,16 @@ Node-REDを起動すると、Node-REDフローエディタのパレットに生�
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --prefix node-red-node
 
 #### ノード名
-functionノードの場合、functionノード内のノード名を生成されるノードのノード名として使用します。
+functionノードの場合、functionノード内のノード名を、生成されるノードのノード名として使用します。
 もしデフォルトのノード名を変更したい場合は、--nameオプションを使用してノード名を設定します。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
 
 #### バージョン
-デフォルトでは、モジュールのバージョンは常に"0.0.1"です。
-モジュールのバージョンを更新するときは、--versionオプションを指定する必要があります。
-特に、生成されたノードを2回目にフローライブラリに公開する場合、--versionオプションを指定してモジュールのバージョンを更新する必要があります。
+デフォルトでは、モジュールのバージョン番号は常に"0.0.1"です。
+モジュールのバージョン番号を更新するときは、--versionオプションを指定する必要があります。
+特に、"npm publish"コマンドを使用して、以前公開したモジュールと同じバージョン番号を持つモジュールを公開すると、競合エラーが発生します。
+この場合、モジュールのバージョン番号を更新するには、--versionオプションを指定する必要があります。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --version 0.0.2
 
@@ -576,10 +578,10 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
             var n2 = helper.getNode("n2");
             var n1 = helper.getNode("n1");
             n2.on("input", function (msg) {
-                msg.should.have.property('payload', 'abcd'); // (2) define output message
+                msg.should.have.property('payload', 'abcd'); // (2) 出力メッセージを定義する
                 done();
             });
-            n1.receive({ payload: "AbCd" }); // (1) define input message
+            n1.receive({ payload: "AbCd" }); // (1) 入力メッセージを定義する
         });
     });
 ```
