@@ -81,7 +81,7 @@ You can specify URL or file path of Swagger definition as the first argument of 
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json
 
-Node-RED users typically import generated node to pallet of Node-RED flow editor using the additional procedures.
+Node-RED users typically import generated node to pallet of Node-RED flow editor using the following procedures.
 
 (2) Change directory to generated node's directory
 
@@ -91,7 +91,7 @@ Node-RED users typically import generated node to pallet of Node-RED flow editor
 
     sudo npm link
 
-(4) Change directory to Node-RED home directory (Typically, Node-RED home directory is ".node-red" under home directory)
+(4) Change current directory to Node-RED home directory (Typically, Node-RED home directory is ".node-red" under home directory)
 
     cd ~/.node-red
 
@@ -392,9 +392,9 @@ Therefore, you need to specify the directory and file path as the argument of co
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js
 
-Node-RED users typically import generated node to pallet of Node-RED flow editor using the additional procedures.
+Node-RED users typically import generated node to pallet of Node-RED flow editor using the following procedures.
 
-(3) Change directory to generated node's directory
+(3) Change current directory to generated node's directory
 
     cd node-red-contrib-lower-case
 
