@@ -166,7 +166,7 @@ As the default, Node generator uses "info.version" value as the module version n
 ```
 
 When you update the version number of module without incrementation of swagger definition version number, you need to specify --version option.
-Especially, when you publish the generated node to flow library in the second time, the --version option need to be specified to update the version version of module.
+Especially, when you publish the second version of generated node to flow library again after publishing the first version of generated node which has same version number as the second version, the --version option need to be specified to update the version number of module.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --version 0.0.2
 
@@ -345,7 +345,7 @@ You can run the test cases using "npm test" command under the generated director
 
 #### Message catalogs
 As default, Node generator outputs template files of English, Japanese, Chinese and German languages.
-You can add these language messages of parameters into the files.
+When you want to support internationalization of node properties, you need to add language messages of parameters into the files.
 
     vi node-red-contrib-swagger-petstore/locales/ja
 
@@ -376,7 +376,7 @@ You can add these language messages of parameters into the files.
 ```
 
 If your node does not support some languages, you can delete the language directory.
-(For example, delete "zh-CN" directory, if you do not want to use messages in Chinese language)
+(For example, delete "zh-CN" directory, if you do not want to support Chinese language)
 
 <a name="how-to-create-node-from-function-node"></a>
 ## How to create node from function node
@@ -435,7 +435,7 @@ If you want to change the default name, you can set node name using --name optio
 #### Version
 As the default, the version number of module is always "0.0.1".
 When you update the version number of module, you need to specify --version option.
-Especially, when you publish the generated node to flow library in the second time, the --version option need to be specified to update the version number of module.
+Especially, when you publish the second version of generated node to flow library again after publishing the first version of generated node which has same version number as the second version, the --version option need to be specified to update the version number of module.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --version 0.0.2
 
