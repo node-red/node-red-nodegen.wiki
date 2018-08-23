@@ -14,12 +14,12 @@ http request node can easily connect to cloud services via REST API.
 But in terms of marketing, instead of http request node, original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to usability.
 In general, cloud service providers publish Swagger definition with REST API for users to test it on Swagger UI.
 Node generator uses this Swagger definition to create nodes for connection to cloud service.
-Therefore, cloud service providers are able to release their original nodes without node development cost.
+Therefore, cloud service providers can release their original nodes without node development cost.
 
 #### (2) Reuse of function node as original node
 Node-RED users use function node to write simple handling with JavaScript code.
 But sometimes they tend to add many JavaScript codes into function node when they gradually improve their flow with try and error style development.
-If this function node has useful functionality, reuse of the function node for other Node-RED users will be the best decision because other users don't need to create same functionality and are able to concentrate on the development of their other flow.
+If this function node has useful functionality, reuse of the function node for other Node-RED users will be the best decision because other users do not need to create same functionality and are able to concentrate on the development of their other flow.
 In this case, Node generator supports development of original node from existing function node.
 
 #### (3) Reuse of subflow as original node (future functionality)
@@ -193,7 +193,7 @@ For example, the generated node which the following command outputs will be in "
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --category analysis
 
 #### Node icon
-Currently, node generator doesn't support --icon option to specify icon file for generated node.
+Currently, node generator does not support --icon option to specify icon file for generated node.
 Therefore, you need to change icon file manually.
 (--icon option will be supported in the future version of Node generator)
 Because the default icon file is in "icons/icon.png", you need to overwrite the icon file.
@@ -204,7 +204,7 @@ As official documentation explains, icon should have white on a transparent back
 And icon size should also be 20 x 30.
 
 #### Node color
-Current version of node generator doesn't also support --color option to specify color of the generated node.
+Current version of node generator does not also support --color option to specify color of the generated node.
 Because of that, you need to modify color setting of generated node manually.
 (--color option will be supported in the future version of Node generator)
 
@@ -259,7 +259,7 @@ Node generator automatically generates node's information in info tab using foll
 }
 ```
 
-If you wants to modify node information in info tab, you can manually edit node's HTML file at the end of section.
+If you want to modify node information in info tab, you can manually edit node's HTML file at the end of section.
 
     vi node-red-contrib-swagger-petstore/node.html
 
@@ -303,7 +303,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 Test cases are the most important to maintain the quality of generated node in production use.
 Node generator outputs template file of test cases into the file, "test/node_spec.js" under generated directory.
 You need to modify three lines, (1),(2) and (3) in the test case file.
-If Swagger definition doesn't contain host name in "info" value, you need to write host name as (4) in each test case manually.
+If Swagger definition does not contain host name in "info" value, you need to write host name as (4) in each test case manually.
 
     vi node-red-contrib-swagger-petstore/test/node_spec.js
 
@@ -374,13 +374,13 @@ You can add these language messages of parameters into the files.
 }
 ```
 
-If your node doesn't support some languages, you can delete the language directory.
-(For example, delete "zh-CN" directory, if you don't want to use messages in Chinese language)
+If your node does not support some languages, you can delete the language directory.
+(For example, delete "zh-CN" directory, if you do not want to use messages in Chinese language)
 
 <a name="how-to-create-node-from-function-node"></a>
 ## How to create node from function node
 After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
-Because node generator uses function node name as generated node's name, it's better to input node name before exporting the function node.
+Because node generator uses function node name as generated node's name, it is better to input node name before exporting the function node.
 Node-RED saves the js file to the directory, "<Home directory>/.node-red/lib/functions/".
 Therefore, you need to specify the directory and file path as the argument of command line.
 
@@ -461,7 +461,7 @@ For example, the generated node which the following command outputs will be in "
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --category analysis
 
 #### Node icon
-Currently, node generator doesn't support --icon option to specify icon file for generated node.
+Currently, node generator does not support --icon option to specify icon file for generated node.
 Therefore, you need to change icon file manually.
 (--icon option will be supported in the future version of Node generator)
 Because the default icon file is in "icons/icon.png", you need to overwrite the icon file.
@@ -472,7 +472,7 @@ As official documentation explains, icon should have white on a transparent back
 And icon size should also be 20 x 30.
 
 #### Node color
-Current version of node generator doesn't also support --color option to specify color generated node.
+Current version of node generator does not also support --color option to specify color generated node.
 Because of that, you need to modify color setting of generated node manually.
 (--color option will be supported in the future version of Node generator)
 
