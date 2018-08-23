@@ -588,7 +588,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 
 この例では、生成されたノードは大文字を小文字に変換します。
 従って、入力メッセージは「AbCd」であり、出力メッセージは「abcd」です。
-生成されたディレクトリの下で "npm test"コマンドを使用してテストケースを実行できます。
+テストケースを実行したい場合は、ノードが生成されたディレクトリの下で"npm test"コマンドを実行します。
 
     cd node-red-contrib-lower-case
     npm install
