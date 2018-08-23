@@ -1,13 +1,13 @@
 ノードジェネレータ
 ----
-ノードジェネレータは、SwaggerおよびファンクションノードのソースコードなどからNode-REDのノードを生成するためのコマンドラインツールです。
+ノードジェネレータは、SwaggerやfunctionノードなどのソースコードからNode-REDのノードを生成するためのコマンドラインツールです。
 このツールを使用すると、ノード開発者はNode-REDノードの実装時間を大幅に短縮できます。
 
 ## 利用ケース
-Node-REDは、フローライブラリ上の既存のノードを使用し、コーディングすることなく迅速な開発ができることが利点です。
-一方、独自の処理を実現するために、Node-REDユーザがノードを開発すると、JavaScriptとHTMLのコーディングに時間がかかり、Node-REDの迅速な開発ができる利点が薄れてしまいます。
+Node-REDは、フローライブラリに用意されているノードを使用し、コーディングすることなく迅速な開発ができることが利点です。
+しかし、独自の処理を実現するために、Node-REDユーザがノードを開発すると、JavaScriptとHTMLのコーディングに時間がかかり、Node-REDの迅速な開発ができる利点が薄れてしまいます。
 この問題を解決するために、ノードジェネレータはコーディングなしで独自のノードを自動生成し、パッケージ化します。
-ノードジェネレータには4つの利用ケースがあります。
+以下の通り、ノードジェネレータには4つの利用ケースがあります。
 
 #### (1) クラウドサービスへの接続
 httpリクエストノードは、REST API経由でクラウドサービスに簡単に接続できます。
@@ -17,18 +17,19 @@ httpリクエストノードは、REST API経由でクラウドサービスに�
 ノードジェネレータは、このSwagger定義を使用して、クラウドサービスへの接続用のノードを作成します。
 したがって、クラウドサービスプロバイダーは、ノード開発コストなしで独自のノードを公開できるようになります。
 
-#### (2) ファンクションノードを独自のノードとして再利用
-Node-REDユーザは、ファンクションノードにJavaScriptコードを記述し、簡単な処理を動作させています。
-しかし、試行錯誤を繰り返す開発を行い、フローを徐々に改善すると、大量のJavaScriptコードをファンクションノードに追加してしまうことがあります。
-この時、ファンクションノードに便利な機能が備わっている場合、他のNode-REDユーザにこのファンクションノードを共有し、再利用をしてほしいというニーズが挙がってきます。なぜなら、ノードを再利用することで、他のNode-REDユーザは同じ機能を作成する必要がなく、フローの開発に集中できるためです。
-ノードジェネレータは、この様なニーズを満たすために、既存のファンクションノードから独自のノードの開発する作業を助けます。
+#### (2) functionノードを独自のノードとして再利用
+Node-REDユーザは、functionノードにJavaScriptコードを記述し、簡単な処理を動作させています。
+しかし、試行錯誤を繰り返す開発を行い、フローを徐々に改善すると、大量のJavaScriptコードをfunctionノードに追加してしまうことがあります。
+この時、functionノードに便利な機能が備わっている場合、他のNode-REDユーザにこのfunctionノードを共有し、再利用をしてほしいというニーズが挙がってきます。なぜなら、ノードを再利用することで、他のNode-REDユーザは同じ機能を作成する必要がなく、フローの開発に集中できるためです。
+ノードジェネレータは、この様なニーズを満たすために、既存のfunctionノードから独自のノードの開発する作業を助けます。
 
 #### (3) サブフローを独自のノードとして再利用（将来機能）
 他のNode-REDユーザーとフローを共有するには、サブフローの単位で行うことが最適です。
 将来、ノードジェネレータは、サブフローから独自のノードを作成する機能をサポートします。
 Node-REDユーザは、サブフローを独自のノードとしてカプセル化できるようになります。
-たとえば、認証ヘッダーを持つテンプレートノードとURLを持つhttp要求ノードは、多くのNode-REDユーザーがクラウドサービスに接続するために使用する典型的なペアです。
-ノードジェネレータは、フローを含むサブフローから独自のノードを生成することができきます。 そして、Node-REDユーザは、フローライブラリを介して、生成したノードを他のNode-REDユーザと容易に共有できます。
+例えば、認証ヘッダーを持つtemplateノードとURLを持つhttp requestノードは、多くのNode-REDユーザーがクラウドサービスに接続するために使用する典型的なペアです。
+ノードジェネレータは、この様なフローを含むサブフローから独自のノードを生成することができきます。
+そして、Node-REDユーザは、フローライブラリを介して、生成したノードを他のNode-REDユーザと容易に共有できます。
 
 #### (4) デバイスへの接続（将来機能）
 Web of Things（WoT）は、IoTデバイスを接続するための標準仕様です。
@@ -39,32 +40,32 @@ Web of Things（WoT）は、IoTデバイスを接続するための標準仕様�
 ノードジェネレータによって自動生成されるノードパッケージの典型的なディレクトリ構造は以下の通りです。
 Node-REDユーザは、自動生成されたノードをローカルNode-RED環境にインストールしたり、追加開発なくフローライブラリに公開したりすることができます。
 
-    - node.js         <- JavaScript file for node processing
-    - node.html       <- HTML file for node property UI
+    - node.js         <- ノード処理用のJavaScriptファイル
+    - node.html       <- ノードプロパティUIのHTMLファイル
     - icons
-       |-icon.png     <- Icon file for node
-    - package.json    <- node package information
-    - README.md       <- Explanation file for node package
-    - LICENSE         <- License description of node
+       |-icon.png     <- ノードのアイコンファイル
+    - package.json    <- ノードパッケージ情報
+    - README.md       <- ノードパッケージの説明ファイル
+    - LICENSE         <- ノードのライセンス情報
     - test
-       |-node_spec.js <- Test case for node
+       |-node_spec.js <- ノードのテストケース
     - locales
-       \-en-US
-          \-node.json <- Message catalog for English language
-       \-ja
-          \-node.json <- Message catalog for Japanese language
-       \-zh-CN
-          \-node.json <- Message catalog for Chinese language
-       \-de-DE
-          \-node.json <- Message catalog for German language
+       |-en-US
+          |-node.json <- 英語のメッセージカタログ
+       |-ja
+          |-node.json <- Message catalog for Japanese language
+       |-zh-CN
+          |-node.json <- 日本語のメッセージカタログ
+       |-de-DE
+          |-node.json <- ドイツ語のメッセージカタログ
 
 ## ノードジェネレータの使い方
-ノードジェネレータをローカル環境にインストールするには、コマンドプロンプト（Windows）またはターミナル（macOS / Linux）で次の「npm install」コマンドを入力する必要があります。
-コマンド実行にはroot権限が必要なので、macOSまたはLinux環境では "npm install"コマンドの前に "sudo"が必要です。
+ノードジェネレータをローカル環境にインストールするには、コマンドプロンプト（Windows）またはターミナル（macOS / Linux）で次の「npm install」コマンドを入力します。
+コマンド実行にはroot権限が必要なため、macOSまたはLinux環境では "npm install"コマンドの前に "sudo"が必要です。
 
     npm install -g node-red-nodegen
 
-ノードジェネレータの現在のバージョンは、ファイクションノードとSwagger定義をソースファイルとしてサポートしています。
+ノードジェネレータの現在のバージョンは、functionノードとSwagger定義をソースファイルとしてサポートしています。
 ノードジェネレータのコマンド、node-red-nodegenは、以下のようにコマンドの引数で指定されたファイルをノードに変換します。
 
     node-red-nodegen \<source file\> -> The command tool outputs the node from the source file
@@ -72,7 +73,7 @@ Node-REDユーザは、自動生成されたノードをローカルNode-RED環�
 次のドキュメントでは、2種類のソースファイルからノードを作成する方法の詳細について説明しています。
 
  - [Swagger定義からノードを作成する方法](#how-to-create-node-from-swagger-definition)
- - [ファンクションノードからノードを作成する方法](#how-to-create-node-from-function-node)
+ - [functionノードからノードを作成する方法](#how-to-create-node-from-function-node)
 
 <a name="how-to-create-node-from-swagger-definition"></a>
 ## Swagger定義からノードを作成する方法
@@ -379,13 +380,13 @@ Swagger定義に "info"値にホスト名が含まれていない場合は、各
 （たとえば、中国語でメッセージを使用したくない場合は、「zh-CN」ディレクトリを削除してください）
 
 <a name="how-to-create-node-from-function-node"></a>
-## ファンクションノードからノードを作成する方法
-ファンクションノードにJavaScriptコードを記述した後、ファンクションノードの "ライブラリへ保存..."メニューを使用して、JavaScriptコードをjsファイルとして書き出すことができます。
-ノードジェネレータはファンクションノード名を生成ノードの名前として使用するため、ファンクションノードをエクスポートする前にノード名を入力する方がよいでしょう。
+## functionノードからノードを作成する方法
+functionノードにJavaScriptコードを記述した後、functionノードの "ライブラリへ保存..."メニューを使用して、JavaScriptコードをjsファイルとして書き出すことができます。
+ノードジェネレータはfunctionノード名を生成ノードの名前として使用するため、functionノードをエクスポートする前にノード名を入力する方がよいでしょう。
 Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディレクトリに保存します。
 したがって、ディレクトリとファイルパスをコマンドラインの引数として指定する必要があります。
 
-(1) ファンクションノードをjsファイルとしてエクスポートする
+(1) functionノードをjsファイルとしてエクスポートする
 
 ![Export function node](https://raw.githubusercontent.com/node-red/node-red-nodegen/master/docs/library_ja.png)
 
@@ -427,7 +428,7 @@ Node-REDを起動すると、Node-REDフローエディタのパレットに生�
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --prefix node-red-node
 
 #### ノード名
-ファンクションノードの場合、ファンクションノード内のノード名が生成ノードの名前として使用されます。
+functionノードの場合、functionノード内のノード名が生成ノードの名前として使用されます。
 デフォルト名を変更する場合は、--nameオプションを使用してノード名を設定できます。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
@@ -583,7 +584,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 ```
 
 この例では、生成されたノードは大文字を小文字に変換します。
-したがって、入力メッセージは「AbCd」であり、出力メッセージは「abcd」である。
+したがって、入力メッセージは「AbCd」であり、出力メッセージは「abcd」です。
 生成されたディレクトリの下で "npm test"コマンドを使用してテストケースを実行できます。
 
     cd node-red-contrib-lower-case
