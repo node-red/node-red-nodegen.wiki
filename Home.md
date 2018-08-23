@@ -67,7 +67,7 @@ Because the command execution needs root permission, "sudo" is required before "
 Current version of node generator supports function node and Swagger definition as source file.
 Simply, Node generator command, node-red-nodegen converts to node the file which is specified in argument of command as follows.
 
-    node-red-nodegen \<source file\> -> The command tool outputs the node from the source file
+    node-red-nodegen <source file> -> The command tool outputs the node from the source file
 
 The following documentations explains details of method to create node from two types of source file.
 
