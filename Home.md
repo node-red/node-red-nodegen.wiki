@@ -344,7 +344,7 @@ You can run the test cases using "npm test" command under the generated director
     npm test
 
 #### Message catalogs
-As default, Node generator outputs template files of English, Japanese and Chinese languages.
+As default, Node generator outputs template files of English, Japanese, Chinese and German languages.
 You can add these language messages of parameters into the files.
 
     vi node-red-contrib-swagger-petstore/locales/ja
