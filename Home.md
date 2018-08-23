@@ -48,14 +48,14 @@ After generating the node, Node-RED users can install it to local Node-RED envir
     - test
        |-node_spec.js <- Test case for node
     - locales
-       \-en-US
-          \-node.json <- Message catalog for English language
-       \-ja
-          \-node.json <- Message catalog for Japanese language
-       \-zh-CN
-          \-node.json <- Message catalog for Chinese language
-       \-de-DE
-          \-node.json <- Message catalog for German language
+       |-en-US
+          |-node.json <- Message catalog for English language
+       |-ja
+          |-node.json <- Message catalog for Japanese language
+       |-zh-CN
+          |-node.json <- Message catalog for Chinese language
+       |-de-DE
+          |-node.json <- Message catalog for German language
 
 ## How to use Node generator
 To install Node generator to local environment, users need to input the following "npm install" command on command prompt (Windows) or terminal (macOS/Linux).
