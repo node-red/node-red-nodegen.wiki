@@ -104,7 +104,7 @@ Node-RED users typically import generated node to pallet of Node-RED flow editor
     node-red
 
 After starting Node-RED, you can see generated node on palette of Node-RED flow editor.
-If you want to customize generated node, the following instructions will be helpful.
+If you want to customize generated node, the following procedures and command line options will be helpful.
 
 #### Module name
 Node generator uses "node-red-contrib-" as default prefix of module name.
@@ -143,7 +143,7 @@ Especially, user needs to specify node name using --name option when "info.title
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
 
 #### Version
-As the default, Node generator uses "info.version" value as the module version.
+As the default, Node generator uses "info.version" value as the module version number.
 
 ##### Example of swagger definition
 ```
@@ -151,7 +151,7 @@ As the default, Node generator uses "info.version" value as the module version.
   "swagger": "2.0",
   "info": {
     "description": "This is a sample server Petstore server.",
-    "version": "1.0.0",  <- Node generator uses this version number as the module version.
+    "version": "1.0.0",  <- Node generator uses this version number as the module version number.
     "title": "Swagger Petstore",
     "license": {
       "name": "Apache 2.0",
@@ -181,7 +181,7 @@ To add more than two keywords, you can also use comma separated keywords.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --keywords petstore,petshop
 
-When "--keywords node-red" is specified, your node will be registered on flow library and you can install the node via Node-RED flow editor.
+When "--keywords node-red" is specified before publishing the generated node, your node will be registered on flow library and you can install the node via Node-RED flow editor.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --keywords petstore,petshop,node-red
 
@@ -415,7 +415,7 @@ Node-RED users typically import generated node to pallet of Node-RED flow editor
     node-red
 
 After starting Node-RED, you can see generated node on palette of Node-RED flow editor.
-If you want to customize generated node, the following instructions will be helpful.
+If you want to customize generated node, the following procedures and command line options will be helpful.
 
 #### Module name
 Node generator uses "node-red-contrib-" as default prefix of module name.
@@ -450,7 +450,7 @@ To add more than two keywords, you can also use comma separated keywords.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function
 
-When "--keywords node-red" is specified, your node will be registered on flow library and you can install the node via Node-RED flow editor.
+When "--keywords node-red" is specified before publishing the generated node, your node will be registered on flow library and you can install the node via Node-RED flow editor.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function,node-red
 
