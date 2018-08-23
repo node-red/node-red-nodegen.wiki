@@ -10,7 +10,7 @@ To solve the problem, Node generator generates original node without coding and 
 There are four types of use case for Node generator.
 
 #### (1) Connection to cloud services
-http request node can easily connect to cloud services via REST API. 
+http request node can easily connect to cloud services via REST API.
 But in terms of marketing, instead of http request node, original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to usability.
 In general, cloud service providers publish Swagger definition with REST API for users to test it on Swagger UI.
 Node generator uses this Swagger definition to create nodes for connection to cloud service.
@@ -27,7 +27,8 @@ In terms of reuse, the unit of subflow is suitable for sharing with other Node-R
 In the future, Node generator will support functionality for creating original node from subflow.
 Node-RED users can encapsulate their flow as original nodes.
 For example, both template node which has authentication header and http request node which has URL is a typical pair which a lot of Node-RED users use to connect to cloud services.
-Node generator can generate original nodes from subflow which has the flow. And Node-RED users can easily share their original nodes with other Node-RED users via flow library.
+Node generator can generate original nodes from subflow which has the flow.
+And Node-RED users can easily share their original nodes with other Node-RED users via flow library.
 
 #### (4) Connection to devices (future functionality)
 Web of Things (WoT) is standard specification to connect IoT devices.
@@ -455,7 +456,8 @@ When "--keywords node-red" is specified before publishing the generated node, yo
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function,node-red
 
 #### Category
-On palette of Node-RED flow editor, generated node is in function category as the default. To change the category or use product name, you can use --category option.
+On palette of Node-RED flow editor, generated node is in function category as the default.
+To change the category or use product name, you can use --category option.
 For example, the generated node which the following command outputs will be in "analysis" category on Node-RED flow editor.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --category analysis
@@ -531,7 +533,8 @@ You need to modify the template along with your node.
 
 In the template, there are summary of node and three sections.
 Inputs section has properties information of inputted messages.
-Outputs section has properties explanation of outputted messages. Details section will contain additional information of the generated node.
+Outputs section has properties explanation of outputted messages.
+Details section will contain additional information of the generated node.
 
 #### README
 To explain details of node, you need to write documentation in README.md file.
