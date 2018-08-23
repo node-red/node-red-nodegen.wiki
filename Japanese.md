@@ -14,18 +14,18 @@ httpリクエストノードは、REST API経由でクラウドサービスに�
 しかし、マーケティングの観点から考えると、httpリスエストの代替として、クラウドサービス向けに専用に独自に開発したノードを公開することは、クラウドサービスのユーザ数を増やすために効果的です。
 なぜなら、クラウドサービスとの接続方法を詳細に解説したのノードプロパティ、ノード情報、ドキュメントがユーザビリティに貢献するためです。
 一般的に、クラウドサービスプロバイダは、ユーザーがSwagger UIでREST APIをテストできるよう、Swagger定義を公開しています。
-ノードジェネレータは、このSwagger定義を使用して、クラウドサービスへの接続用のノードを作成します。
+ノードジェネレータは、このSwagger定義を使用して、クラウドサービスへの接続用のノードを生成します。
 したがって、クラウドサービスプロバイダーは、ノード開発コストなしで独自のノードを公開できるようになります。
 
 #### (2) functionノードを独自のノードとして再利用
 Node-REDユーザは、functionノードにJavaScriptコードを記述し、簡単な処理を動作させています。
 しかし、試行錯誤を繰り返す開発を行い、フローを徐々に改善すると、大量のJavaScriptコードをfunctionノードに追加してしまうことがあります。
-この時、functionノードに便利な機能が備わっている場合、他のNode-REDユーザにこのfunctionノードを共有し、再利用をしてほしいというニーズが挙がってきます。なぜなら、ノードを再利用することで、他のNode-REDユーザは同じ機能を作成する必要がなく、フローの開発に集中できるためです。
+この時、functionノードに便利な機能が備わっている場合、他のNode-REDユーザにこのfunctionノードを共有し、再利用をしてほしいというニーズが挙がってきます。なぜなら、ノードを再利用することで、他のNode-REDユーザは同じ機能を開発する必要がなく、フローの開発に集中できるためです。
 ノードジェネレータは、この様なニーズを満たすために、既存のfunctionノードから独自のノードの開発する作業を助けます。
 
 #### (3) サブフローを独自のノードとして再利用（将来機能）
 他のNode-REDユーザーとフローを共有するには、サブフローの単位で行うのが最適です。
-将来、ノードジェネレータは、サブフローから独自のノードを作成する機能をサポートします。
+将来、ノードジェネレータは、サブフローから独自のノードを生成する機能をサポートします。
 Node-REDユーザは、サブフローを独自のノードとしてカプセル化できるようになります。
 例えば、認証ヘッダーを持つtemplateノードとURLを持つhttp requestノードは、多くのNode-REDユーザーがクラウドサービスに接続するために使用する典型的なペアです。
 ノードジェネレータは、この様なフローを含むサブフローから独自のノードを生成できます。
@@ -33,7 +33,7 @@ Node-REDユーザは、サブフローを独自のノードとしてカプセル
 
 #### (4) デバイスへの接続（将来機能）
 Web of Things（WoT）は、IoTデバイスを接続するための標準仕様です。
-ノードジェネレータはWeb of Thingsの記述から独自のノードを作成することを支援します。
+ノードジェネレータはWeb of Thingsの記述から独自のノードを開発することを支援します。
 現在のところ、GitHub上にプロトタイプ実装の[スライド](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/images/Plugfest-Bundang-WoT.pdf)と[スクリーンショット](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/result-hitachi.md)があります。
 
 ## ノードパッケージに含まれる生成ファイル
@@ -68,15 +68,15 @@ Node-REDユーザは、自動生成されたノードをローカルNode-RED環�
 ノードジェネレータの現在のバージョンは、functionノードとSwagger定義をソースファイルとしてサポートしています。
 ノードジェネレータのコマンド、node-red-nodegenは、以下のようにコマンドの引数で指定されたファイルをノードに変換します。
 
-    node-red-nodegen \<source file\> -> The command tool outputs the node from the source file
+    node-red-nodegen \<source file\> -> コマンドツールは、ソースファイルからノードを出力します
 
-次のドキュメントでは、2種類のソースファイルからノードを作成する方法の詳細について説明しています。
+次のドキュメントでは、2種類のソースファイルからノードを生成する方法の詳細について説明しています。
 
- - [Swagger定義からノードを作成する方法](#how-to-create-node-from-swagger-definition)
- - [functionノードからノードを作成する方法](#how-to-create-node-from-function-node)
+ - [Swagger定義からノードを生成する方法](#how-to-create-node-from-swagger-definition)
+ - [functionノードからノードを生成する方法](#how-to-create-node-from-function-node)
 
 <a name="how-to-create-node-from-swagger-definition"></a>
-## Swagger定義からノードを作成する方法
+## Swagger定義からノードを生成する方法
 node-red-nodegenコマンドの最初の引数としてSwagger定義のURLまたはファイルパスを指定できます。
 
 (1) node-red-nodegenコマンドを使用してノードを生成する
@@ -140,7 +140,7 @@ Swagger定義から生成されたノードの場合、Swagger定義の "info.ti
 ```
 
 デフォルト名を変更する場合は、--nameオプションを使用してノード名を設定できます。
-特に、"info.title"の値にアルファベットと数字の代わりに2バイト文字が含まれる場合、ノードジェネレータがノードを正しく作成できないため、--nameオプションを使用してノード名を指定する必要があります。
+特に、"info.title"の値にアルファベットと数字の代わりに2バイト文字が含まれる場合、ノードジェネレータがノードを正しく生成できないため、--nameオプションを使用してノード名を指定する必要があります。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
 
@@ -380,7 +380,7 @@ Swagger定義に "info"値にホスト名が含まれていない場合は、各
 （たとえば、中国語でメッセージを使用したくない場合は、「zh-CN」ディレクトリを削除してください）
 
 <a name="how-to-create-node-from-function-node"></a>
-## functionノードからノードを作成する方法
+## functionノードからノードを生成する方法
 functionノードにJavaScriptコードを記述した後、functionノードの "ライブラリへ保存..."メニューを使用して、JavaScriptコードをjsファイルとして書き出します。
 ノードジェネレータはfunctionノード名を生成ノードの名前として使用するため、functionノードをエクスポートする前にノード名を入力する方がよいでしょう。
 Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディレクトリに保存します。
