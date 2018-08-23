@@ -3,6 +3,7 @@
 ノードジェネレータは、SwaggerやfunctionノードなどのソースコードからNode-REDのノードを生成するためのコマンドラインツールです。
 このツールを使用すると、ノード開発者はNode-REDノードの実装時間を大幅に短縮できます。
 
+<a name="use-cases"></a>
 ## 利用ケース
 Node-REDは、フローライブラリに用意されているノードを使用し、コーディングすることなく迅速な開発ができることが利点です。
 しかし、独自の処理を実現するために、Node-REDユーザがノードを開発すると、JavaScriptとHTMLのコーディングに時間がかかり、迅速な開発ができるNode-REDの利点が薄れてしまいます。
@@ -37,6 +38,7 @@ Web of Things（WoT）は、IoTデバイスを接続するための標準仕様�
 ノードジェネレータはWeb of Thingsの記述から独自のノードを開発することを支援します。
 現在のところ、GitHub上にプロトタイプ実装の[スライド](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/images/Plugfest-Bundang-WoT.pdf)と[スクリーンショット](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/result-hitachi.md)があります。
 
+<a name="how-to-use-node-generator"></a>
 ## ノードジェネレータの使い方
 ノードジェネレータをローカル環境にインストールするには、コマンドプロンプト（Windows）またはターミナル（macOS / Linux）で次の「npm install」コマンドを入力します。
 コマンド実行にはroot権限が必要なため、macOSまたはLinux環境では "npm install"コマンドの前に "sudo"が必要です。
@@ -53,6 +55,7 @@ Web of Things（WoT）は、IoTデバイスを接続するための標準仕様�
  - [Swagger定義からノードを生成する方法](#how-to-create-node-from-swagger-definition)
  - [functionノードからノードを生成する方法](#how-to-create-node-from-function-node)
 
+<a name="generated-files-which-node-package-contains"></a>
 ## ノードパッケージに含まれる生成ファイル
 ノードジェネレータによって自動生成されるノードパッケージの典型的なディレクトリ構造は以下の通りです。
 Node-REDユーザは、自動生成されたノードをローカルNode-RED環境にインストールしたり、追加開発なくフローライブラリに公開したりできます。
