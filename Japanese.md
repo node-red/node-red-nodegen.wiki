@@ -106,7 +106,7 @@ Node-REDユーザは通常、以下の手順で生成されたノードをNode-R
     node-red
 
 Node-REDを起動すると、Node-REDフローエディタのパレットに生成されたノードが表示されます。
-生成されたノードをカスタマイズする場合は、次の手順を行います。
+生成されたノードをカスタマイズする場合は、次の手順やコマンドラインオプションが役立ちます。
 
 #### モジュール名
 ノードジェネレータは、モジュール名のデフォルトのプレフィックスとして "node-red-contrib-"を使用します。
@@ -145,7 +145,7 @@ Swagger定義から生成されたノードの場合、Swagger定義の "info.ti
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
 
 #### バージョン
-デフォルトでは、ノードジェネレータはモジュールバージョンとして "info.version"値を使用します。
+デフォルトでは、ノードジェネレータはモジュールのバージョン番号として "info.version"値を使用します。
 
 ##### Swagger定義の例
 ```
@@ -153,7 +153,7 @@ Swagger定義から生成されたノードの場合、Swagger定義の "info.ti
   "swagger": "2.0",
   "info": {
     "description": "This is a sample server Petstore server.",
-    "version": "1.0.0",  <- ノードジェネレータはこのバージョン番号をモジュールバージョンとして使用します。
+    "version": "1.0.0",  <- ノードジェネレータはこのバージョン番号をモジュールバージョン番号として使用します。
     "title": "Swagger Petstore",
     "license": {
       "name": "Apache 2.0",
@@ -183,13 +183,13 @@ Swagger定義のバージョンをインクリメントせずにモジュール�
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --keywords petstore,petshop
 
-"--keywords node-red"を指定すると、ノードはフローライブラリに登録され、Node-REDフローエディタでノードをインストールできるようになります。
+生成されたノードを公開する前に "--keywords node-red"を指定すると、ノードはフローライブラリに登録され、Node-REDフローエディタでノードをインストールできます。
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --keywords petstore,petshop,node-red
 
 #### カテゴリ
 Node-REDフローエディタのパレットでは、生成されたノードはデフォルトとして機能カテゴリに配置されます。
-カテゴリを変更したり、製品名を使用するには、--categoryオプションを使用します。
+カテゴリを変更したり、カテゴリ名に製品名を使用したりしたい場合は、--categoryオプションを用います。
 例えば、次のコマンドが出力するノードは、Node-REDフローエディタの「分析」カテゴリに配置されます。
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --category analysis
@@ -417,10 +417,10 @@ Node-REDユーザは通常、以下の手順で生成されたノードをNode-R
     node-red
 
 Node-REDを起動すると、Node-REDフローエディタのパレットに生成されたノードが表示されます。
-生成されたノードをカスタマイズする場合は、次の手順が役立ちます。
+生成されたノードをカスタマイズする場合は、次の手順やコマンドラインオプションが役立ちます。
 
 #### モジュール名
-ノードジェネレータは、モジュール名のデフォルトプレフィックスとして "node-red-contrib-"を使用します。
+ノードジェネレータは、モジュール名のデフォルトのプレフィックスとして "node-red-contrib-"を使用します。
 従って、ノード名が "lower-case"の場合、モジュール名は "node-red-contrib-lower-case"になります。
 デフォルトのモジュール名を変更したい場合は、--moduleまたは--prefixオプションを使用してモジュール名を指定できます。
 
@@ -428,8 +428,8 @@ Node-REDを起動すると、Node-REDフローエディタのパレットに生�
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --prefix node-red-node
 
 #### ノード名
-functionノードの場合、functionノード内のノード名が生成ノードの名前として使用されます。
-デフォルト名を変更する場合は、--nameオプションを使用してノード名を設定できます。
+functionノードの場合、functionノード内のノード名を生成されるノードのノード名として使用します。
+もしデフォルトのノード名を変更したい場合は、--nameオプションを使用してノード名を設定します。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
 
@@ -452,13 +452,13 @@ functionノードの場合、functionノード内のノード名が生成ノー�
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function
 
-"--keywords node-red"を指定すると、ノードはフローライブラリに登録され、Node-REDフローエディタでノードをインストールできるようになります。
+生成されたノードを公開する前に "--keywords node-red"を指定すると、ノードはフローライブラリに登録され、Node-REDフローエディタでノードをインストールできます。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function,node-red
 
-#### カテゴリー
+#### カテゴリ
 Node-REDフローエディタのパレットでは、生成されたノードはデフォルトとして機能カテゴリに配置されます。
-カテゴリを変更したり、製品名を使用するには、--categoryオプションを使用します。
+カテゴリを変更したり、カテゴリ名に製品名を使用したりしたい場合は、--categoryオプションを用います。
 例えば、次のコマンドが出力する生成ノードは、Node-REDフローエディタの「分析」カテゴリに配置されます。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --category analysis
