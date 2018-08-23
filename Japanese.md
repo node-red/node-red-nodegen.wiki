@@ -15,7 +15,7 @@ httpリクエストノードは、REST API経由でクラウドサービスに�
 なぜなら、クラウドサービスとの接続方法を詳細に解説したのノードプロパティ、ノード情報、ドキュメントがユーザビリティに貢献するためです。
 一般的に、クラウドサービスプロバイダは、ユーザーがSwagger UIでREST APIをテストできるよう、Swagger定義を公開しています。
 ノードジェネレータは、このSwagger定義を使用して、クラウドサービスへの接続用のノードを生成します。
-したがって、クラウドサービスプロバイダーは、ノード開発コストなしで独自のノードを公開できるようになります。
+従って、クラウドサービスプロバイダーは、ノード開発コストなしで独自のノードを公開できるようになります。
 
 #### (2) functionノードを独自のノードとして再利用
 Node-REDユーザは、functionノードにJavaScriptコードを記述し、簡単な処理を動作させています。
@@ -70,20 +70,20 @@ Node-REDユーザは、自動生成されたノードをローカルNode-RED環�
 
     node-red-nodegen \<source file\> -> コマンドツールは、ソースファイルからノードを出力します
 
-次のドキュメントでは、2種類のソースファイルからノードを生成する方法の詳細について説明しています。
+以降のドキュメントでは、2種類のソースファイルからノードを生成する方法の詳細について説明します。
 
  - [Swagger定義からノードを生成する方法](#how-to-create-node-from-swagger-definition)
  - [functionノードからノードを生成する方法](#how-to-create-node-from-function-node)
 
 <a name="how-to-create-node-from-swagger-definition"></a>
 ## Swagger定義からノードを生成する方法
-node-red-nodegenコマンドの最初の引数としてSwagger定義のURLまたはファイルパスを指定できます。
+node-red-nodegenコマンドの最初の引数として、Swagger定義のURLまたはファイルパスを指定できます。
 
 (1) node-red-nodegenコマンドを使用してノードを生成する
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json
 
-Node-REDユーザは、通常、追加の手順を使用して、生成されたノードをNode-REDフローエディタのパレットにインポートします。
+Node-REDユーザは通常、以下の手順で生成されたノードをNode-REDフローエディタのパレットにインポートします。
 
 (2) 生成されたノードのディレクトリにディレクトリを変更する
 
@@ -93,7 +93,7 @@ Node-REDユーザは、通常、追加の手順を使用して、生成された
 
     sudo npm link
 
-(4) ディレクトリをNode-REDのホームディレクトリに変更します（通常、ノード-REDホームディレクトリはホームディレクトリの下の".node-red"です）
+(4) カレントディレクトリをNode-REDのホームディレクトリに変更します（通常、Node-REDのホームディレクトリは、ホームディレクトリの下の".node-red"です）
 
     cd ~/.node-red
 
@@ -106,11 +106,11 @@ Node-REDユーザは、通常、追加の手順を使用して、生成された
     node-red
 
 Node-REDを起動すると、Node-REDフローエディタのパレットに生成されたノードが表示されます。
-生成されたノードをカスタマイズする場合は、次の手順が役立ちます。
+生成されたノードをカスタマイズする場合は、次の手順を行います。
 
 #### モジュール名
-ノードジェネレータは、モジュール名のデフォルトプレフィックスとして "node-red-contrib-"を使用します。
-したがって、ノード名が "swagger-petstore"の場合、モジュール名は "node-red-contrib-swagger-petstore"となります。
+ノードジェネレータは、モジュール名のデフォルトのプレフィックスとして "node-red-contrib-"を使用します。
+従って、ノード名が "swagger-petstore"の場合、モジュール名は "node-red-contrib-swagger-petstore"となります。
 デフォルトのモジュール名を変更したい場合は、--moduleまたは--prefixオプションを使用してモジュール名を指定できます。
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --module node-red-node-swagger-petstore
@@ -127,7 +127,7 @@ Swagger定義から生成されたノードの場合、Swagger定義の "info.ti
   "info": {
     "description": "This is a sample server Petstore server.",
     "version": "1.0.0",
-    "title": "Swagger Petstore",  <- Node generator converts this value to "swagger-petstore" and uses it as node name.
+    "title": "Swagger Petstore",  <- ノードジェネレータはこの値を「swagger-petstore」に変換し、ノード名として使用します。
     "license": {
       "name": "Apache 2.0",
       "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
@@ -153,7 +153,7 @@ Swagger定義から生成されたノードの場合、Swagger定義の "info.ti
   "swagger": "2.0",
   "info": {
     "description": "This is a sample server Petstore server.",
-    "version": "1.0.0",  <- Node generator uses this version number as the module version.
+    "version": "1.0.0",  <- ノードジェネレータはこのバージョン番号をモジュールバージョンとして使用します。
     "title": "Swagger Petstore",
     "license": {
       "name": "Apache 2.0",
@@ -174,7 +174,7 @@ Swagger定義のバージョンをインクリメントせずにモジュール�
 #### キーワード
 --keywordsは、フローライブラリ上のモジュールのキーワードのために用いる便利なオプションです。
 フローライブラリのWebサイトで、訪問者はこのキーワードを使用してモジュールを検索します。
-たとえば、 "petstore"をキーワードとして使用する場合は、--keywordsオプションを使用して単語を指定できます。
+例えば、 "petstore"をキーワードとして使用する場合は、--keywordsオプションを使用して単語を指定できます。
 デフォルトでは、ノードジェネレータは "node-red-nodegen"をキーワードとして使用します。
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --keywords petstore
@@ -196,7 +196,7 @@ Node-REDフローエディタのパレットでは、生成されたノードは
 
 #### ノードアイコン
 現在、ノードジェネレータは、生成されたノードのアイコンファイルを指定するための--iconオプションをサポートしていません。
-したがって、アイコンファイルを手動で変更する必要があります。
+従って、アイコンファイルを手動で変更する必要があります。
 （--iconオプションは、将来のバージョンのノードジェネレータでサポートされます）
 デフォルトのアイコンファイルは "icons/icon.png"にあるため、アイコンファイルを上書きする必要があります。
 
@@ -337,7 +337,7 @@ Swagger定義に "info"値にホスト名が含まれていない場合は、各
 
 この例では、生成されたノードはペットストアのREST APIにデータ"{ "id": 4513 }"を送信します。
 そして、REST APIは同じデータ"{ "id": 4513 }"を返します。
-したがって、入力メッセージと出力メッセージは同じです。
+従って、入力メッセージと出力メッセージは同じです。
 生成されたディレクトリの下で "npm test"コマンドを使用してテストケースを実行できます。
 
     cd node-red-contrib-swagger-petstore
@@ -377,14 +377,14 @@ Swagger定義に "info"値にホスト名が含まれていない場合は、各
 ```
 
 ノードが一部の言語をサポートしない場合は、言語ディレクトリを削除できます。
-（たとえば、中国語でメッセージを使用したくない場合は、「zh-CN」ディレクトリを削除してください）
+（例えば、中国語でメッセージを使用したくない場合は、「zh-CN」ディレクトリを削除してください）
 
 <a name="how-to-create-node-from-function-node"></a>
 ## functionノードからノードを生成する方法
 functionノードにJavaScriptコードを記述した後、functionノードの "ライブラリへ保存..."メニューを使用して、JavaScriptコードをjsファイルとして書き出します。
 ノードジェネレータはfunctionノード名を生成ノードの名前として使用するため、functionノードをエクスポートする前にノード名を入力する方がよいでしょう。
 Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディレクトリに保存します。
-したがって、ディレクトリとファイルパスをコマンドラインの引数として指定する必要があります。
+従って、ディレクトリとファイルパスをコマンドラインの引数として指定する必要があります。
 
 (1) functionノードをjsファイルとしてエクスポートする
 
@@ -394,7 +394,7 @@ Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディ
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js
 
-Node-REDユーザは、通常、追加の手順を使用して、生成されたノードをNode-REDフローエディタのパレットにインポートします。
+Node-REDユーザは通常、以下の手順で生成されたノードをNode-REDフローエディタのパレットにインポートします。
 
 (3) 生成されたノードのディレクトリにディレクトリを変更する
 
@@ -404,7 +404,7 @@ Node-REDユーザは、通常、追加の手順を使用して、生成された
 
     sudo npm link
 
-(5) ディレクトリをNode-REDのホームディレクトリに変更します（通常、Node-REDホームディレクトリはホームディレクトリの下の".node-red"です）
+(5) カレントディレクトリをNode-REDのホームディレクトリに変更します（通常、Node-REDのホームディレクトリは、ホームディレクトリの下の".node-red"です）
 
     cd ~/.node-red
 
@@ -421,7 +421,7 @@ Node-REDを起動すると、Node-REDフローエディタのパレットに生�
 
 #### モジュール名
 ノードジェネレータは、モジュール名のデフォルトプレフィックスとして "node-red-contrib-"を使用します。
-したがって、ノード名が "lower-case"の場合、モジュール名は "node-red-contrib-lower-case"になります。
+従って、ノード名が "lower-case"の場合、モジュール名は "node-red-contrib-lower-case"になります。
 デフォルトのモジュール名を変更したい場合は、--moduleまたは--prefixオプションを使用してモジュール名を指定できます。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --module node-red-node-lower-case
@@ -443,7 +443,7 @@ functionノードの場合、functionノード内のノード名が生成ノー�
 #### キーワード
 --keywordsは、フローライブラリ上のモジュールのキーワードを指定できる便利なオプションです。
 フローライブラリのWebサイトでは、訪問者はこのキーワードを使用してモジュールを検索します。
-たとえば、キーワードとして"lower-case"を使用する場合は、--keywordsオプションを使用してこの単語を指定できます。
+例えば、キーワードとして"lower-case"を使用する場合は、--keywordsオプションを使用してこの単語を指定できます。
 デフォルトでは、ノードジェネレータは"node-red-nodegen"をキーワードとして使用します。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case  
@@ -465,7 +465,7 @@ Node-REDフローエディタのパレットでは、生成されたノードは
 
 #### ノードアイコン
 現在、ノードジェネレータは生成されたノードのアイコンファイルを指定するための--iconオプションをサポートしていません。
-したがって、アイコンファイルを手動で変更する必要があります。
+従って、アイコンファイルを手動で変更する必要があります。
 （--iconオプションは、将来のバージョンのノードジェネレータでサポートされます）
 デフォルトのアイコンファイルは"icons/icon.png"にあるため、アイコンファイルを上書きする必要があります。
 
@@ -584,7 +584,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 ```
 
 この例では、生成されたノードは大文字を小文字に変換します。
-したがって、入力メッセージは「AbCd」であり、出力メッセージは「abcd」です。
+従って、入力メッセージは「AbCd」であり、出力メッセージは「abcd」です。
 生成されたディレクトリの下で "npm test"コマンドを使用してテストケースを実行できます。
 
     cd node-red-contrib-lower-case
