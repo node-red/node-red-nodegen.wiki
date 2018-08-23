@@ -166,7 +166,8 @@ As the default, Node generator uses "info.version" value as the module version n
 ```
 
 When you update the version number of module without incrementation of swagger definition version number, you need to specify --version option.
-Especially, when you publish the second version of generated node to flow library again after publishing the first version of generated node which has same version number as the second version, the --version option need to be specified to update the version number of module.
+Especially, conflict error will occur when you publish the module which has same version number as previous published module using "npm publish" command.
+In this case, the --version option need to be specified to update the version number of module.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --version 0.0.2
 
@@ -435,7 +436,8 @@ If you want to change the default name, you can set node name using --name optio
 #### Version
 As the default, the version number of module is always "0.0.1".
 When you update the version number of module, you need to specify --version option.
-Especially, when you publish the second version of generated node to flow library again after publishing the first version of generated node which has same version number as the second version, the --version option need to be specified to update the version number of module.
+Especially, conflict error will occur when you publish the module which has same version number as previous published module using "npm publish" command.
+In this case, the --version option need to be specified to update the version number of module.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --version 0.0.2
 
