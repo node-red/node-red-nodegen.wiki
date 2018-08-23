@@ -44,7 +44,7 @@ After generating the node, Node-RED users can install it to local Node-RED envir
        |-icon.png     <- Icon file for node
     - package.json    <- node package information
     - README.md       <- Explanation file for node package
-    - LICENSE         <- License description of node
+    - LICENSE         <- License information of node
     - test
        |-node_spec.js <- Test case for node
     - locales
