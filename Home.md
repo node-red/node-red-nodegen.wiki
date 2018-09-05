@@ -205,24 +205,9 @@ As official documentation explains, icon should have white on a transparent back
 And icon size should also be 20 x 30.
 
 #### Node color
-Current version of node generator does not also support --color option to specify color of the generated node.
-Because of that, you need to modify color setting of generated node manually.
-(--color option will be supported in the future version of Node generator)
+In the default, node generator uses default node color in the node templates. If you need to change the default color of node, you can use --color option in the command line. The value in the option should be hexadecimal numbers ("RRGGBB" or "#RRGGBB" formats) which represent node's color.
 
-    vi node-red-contrib-swagger-petstore/node.html
-
-```html:
-<script type="text/javascript">
-    RED.nodes.registerType('swagger-petstore', {
-        category: 'function',
-        color: '#89bf04',    <- Change this value if you want to change node color.
-        defaults: {
-            method: { value: "" },
-            ...
-```
-
-"RED.nodes.registerType()" has color setting, "color:"#C0DEED"".
-To change the node's color, you need to change "#C0DEED" to other hexadecimal numbers which represent node's color.
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json --color FFFFFF
 
 #### Node's information in info tab
 Node generator automatically generates node's information in info tab using following values in Swagger definition.
