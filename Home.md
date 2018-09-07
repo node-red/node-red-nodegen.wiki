@@ -459,32 +459,9 @@ As official documentation explains, icon should have white on a transparent back
 And icon size should also be 20 x 30.
 
 #### Node color
-Current version of node generator does not also support --color option to specify color generated node.
-Because of that, you need to modify color setting of generated node manually.
-(--color option will be supported in the future version of Node generator)
+In the default, node generator uses default node color defined in the node templates. If you need to change it, you can use --color option of the command line. The option value should be hexadecimal numbers ("RRGGBB" formats) which represent node color.
 
-    vi node-red-contrib-lower-case/node.html
-
-```html:
-<script type="text/javascript">
-    RED.nodes.registerType('lower-case',{
-        color:"#C0DEED",
-        category: 'function',
-        defaults: {
-            name: {value:""},
-        },
-        inputs:1,
-        outputs: 1,
-        icon: "icon.png",
-        label: function() {
-            return this.name || 'lower-case';
-        }
-    });
-</script>
-```
-
-"RED.nodes.registerType()" has color setting, "color:"#C0DEED"".
-To change the node's color, you need to change "#C0DEED" to other hexadecimal numbers which represent node's color.
+    node-red-nodegen ~/.node-red/lib/function/lower-case.js --color FFFFFF
 
 #### Node's information in info tab
 Node generator outputs template of node information into node.html file.
