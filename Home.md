@@ -205,7 +205,7 @@ As official documentation explains, icon should have white on a transparent back
 And icon size should also be 20 x 30.
 
 #### Node color
-In the default, node generator uses default node color in the node templates. If you need to change the default color of node, you can use --color option in the command line. The value in the option should be hexadecimal numbers ("RRGGBB" or "#RRGGBB" formats) which represent node's color.
+In the default, node generator uses default node color defined in the node templates. If you need to change it, you can use --color option of the command line. The option value should be hexadecimal numbers ("RRGGBB" formats) which represent node color.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --color FFFFFF
 
