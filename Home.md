@@ -118,7 +118,7 @@ If you want to change the default module name, you can specify module name using
 In the case of node generated from Swagger specification, "info.title" value in Swagger specification is used as generated node's name.
 Node generator will replace uppercase characters and spaces with hyphens to convert appropriate name for npm module and Node-RED node.
 
-##### Example of swagger specification
+##### Example of Swagger specification
 ```
 {
   "swagger": "2.0",
@@ -145,7 +145,7 @@ Especially, a user needs to specify node name using --name option when "info.tit
 #### Version
 As the default, Node generator uses "info.version" value as the module version number.
 
-##### Example of swagger specification
+##### Example of Swagger specification
 ```
 {
   "swagger": "2.0",
@@ -216,7 +216,7 @@ Node generator automatically generates the node's information in the info tab us
 - paths.[path].[http method].summary : Method description
 - paths.[path].[http method].operationId : Method name
 
-##### Example of swagger specification
+##### Example of Swagger specification
 ```
 {
   "swagger": "2.0",
