@@ -10,14 +10,14 @@ To solve the problem, the Node generator generates original nodes without coding
 There are four types of use cases for Node generator.
 
 #### (1) Connection to cloud services
-http request node can easily connect to cloud services via REST API.
+The http request node can easily connect to cloud services via REST API.
 But in terms of marketing, instead of http request node, the original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to the usability of the node.
 In general, cloud service providers publish Swagger definition with REST API for users to test it on Swagger UI.
 Node generator uses this Swagger definition to create nodes for connection to the cloud service.
 Therefore, cloud service providers can release their original nodes without node development cost.
 
-#### (2) Reuse of function node as original node
-Node-RED users use function node to write simple handling with JavaScript code.
+#### (2) Reuse of the function node as original node
+Node-RED users use the function node to write simple handling with JavaScript code.
 But sometimes they tend to add many JavaScript codes into function node when they gradually improve their flow with trial and error method.
 If this function node has useful functionality, reuse of such node for other Node-RED users will be the best option because other users do not need to create the same functionality and are able to concentrate on the development of their flow.
 In this case, Node generator supports the development of the original node from existing function node.
