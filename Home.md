@@ -6,7 +6,7 @@ Using this tool, node developers can dramatically reduce their time to implement
 ## Use cases
 Node-RED is useful for rapid development without coding using existing nodes on the [flow library](https://flows.nodered.org).
 On the other hand, once Node-RED users develop their original nodes to realize custom processing, JavaScript and HTML coding will be a time-consuming task.
-To solve the problem, Node generator generates original nodes without coding and packages it.
+To solve the problem, the Node generator generates original nodes without coding and packages it.
 There are four types of use cases for Node generator.
 
 #### (1) Connection to cloud services
@@ -41,12 +41,12 @@ Because the command execution needs root permission, "sudo" is required before "
 
     npm install -g node-red-nodegen
 
-The current version of node generator supports function node and Swagger definition as source files.
+The current version of Node generator supports function node and Swagger definition as source files.
 Simply, Node generator command, node-red-nodegen converts to node the file which is specified in the argument of command as follows.
 
     node-red-nodegen <source file> -> The command tool outputs the node from the source file
 
-The following documentation explains details of the method to create node from two types of source files.
+The following documentation explains details of the method to create nodes from two types of source files.
 
  - [How to create node from Swagger definition](#how-to-create-node-from-swagger-definition)
  - [How to create node from function node](#how-to-create-node-from-function-node)
@@ -74,7 +74,7 @@ After generating the node, Node-RED users can install it to a local Node-RED env
        |-de-DE
           |-node.json <- Message catalog for German language
 
-## How to create node from Swagger definition
+## How to create a node from Swagger definition
 You can specify URL or file path of Swagger definition as the first argument of node-red-nodegen command.
 
 (1) Generate node using node-red-nodegen command
@@ -245,7 +245,7 @@ Node generator automatically generates the node's information in the info tab us
 }
 ```
 
-If you want to modify node information in info tab, you can manually edit node's HTML file at the end of section.
+If you want to modify node information in info tab, you can manually edit node's HTML file at the end of the section.
 
     vi node-red-contrib-swagger-petstore/node.html
 
@@ -265,7 +265,7 @@ If you want to modify node information in info tab, you can manually edit node's
 #### README
 To explain the details of the node, you need to write documentation in README.md file.
 The documentation will be used in the flow library website if you publish your node on flow library.
-Because the node generator outputs the template of README.md, you just modify the file.
+Because the Node generator outputs the template of README.md, you just modify the file.
 
     vi node-red-contrib-swagger-petstore/README.md
 
@@ -363,13 +363,13 @@ When you want to support internationalization of node properties, you need to ad
 If your node does not support some languages, you can delete the language directory.
 (For example, delete "zh-CN" directory, if you do not want to support the Chinese language)
 
-## How to create node from function node
+## How to create a node from the function node
 After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
 Because node generator uses function node name as generated node's name, it is better to input node name before exporting the function node.
 Node-RED saves the js file to the directory, "<Home directory>/.node-red/lib/functions/".
 Therefore, you need to specify the directory and file path as the argument of the command line.
 
-(1) Export function node as js file
+(1) Export function node as a js file
 
 ![Export function node](https://raw.githubusercontent.com/node-red/node-red-nodegen/master/docs/library.png)
 
@@ -466,7 +466,7 @@ In the default, node generator uses default node color defined in the node templ
 #### Node's information in info tab
 Node generator outputs the template of node information into node.html file.
 You need to modify the template along with your node.
-(Node developer will be able to use node description property to use node information in the future version of Node-RED and node generator)
+(Node developer will be able to use node description property to use node information in the future version of Node-RED and Node generator)
 
     vi node-red-contrib-lower-case/node.html
 
