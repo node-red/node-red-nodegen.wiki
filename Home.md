@@ -12,8 +12,8 @@ There are four types of use cases for Node generator.
 #### (1) Connection to cloud services
 The http request node can easily connect to cloud services via REST API.
 But in terms of marketing, instead of http request node, the original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to the usability of the node.
-In general, cloud service providers publish Swagger definition with REST API for users to test it on Swagger UI.
-Node generator uses this Swagger definition to create nodes for connection to the cloud service.
+In general, cloud service providers publish Swagger specification with REST API for users to test it on Swagger UI.
+Node generator uses this Swagger specification to create nodes for connection to the cloud service.
 Therefore, cloud service providers can release their original nodes without node development cost.
 
 #### (2) Reuse of the function node as original node
@@ -41,14 +41,14 @@ Because the command execution needs root permission, "sudo" is required before "
 
     npm install -g node-red-nodegen
 
-The current version of Node generator supports function node and Swagger definition as source files.
+The current version of Node generator supports function node and Swagger specification as source files.
 Simply, Node generator command, node-red-nodegen converts to node the file which is specified in the argument of command as follows.
 
     node-red-nodegen <source file> -> The command tool outputs the node from the source file
 
 The following documentation explains details of the method to create nodes from two types of source files.
 
- - [How to create node from Swagger definition](#how-to-create-node-from-swagger-definition)
+ - [How to create node from Swagger specification](#how-to-create-node-from-swagger-specification)
  - [How to create node from function node](#how-to-create-node-from-function-node)
 
 ## Generated files which node package contains
@@ -74,8 +74,8 @@ After generating the node, Node-RED users can install it to a local Node-RED env
        |-de-DE
           |-node.json <- Message catalog for German language
 
-## How to create a node from Swagger definition
-You can specify URL or file path of Swagger definition as the first argument of node-red-nodegen command.
+## How to create a node from the Swagger specification
+You can specify URL or file path of Swagger specification as the first argument of node-red-nodegen command.
 
 (1) Generate node using node-red-nodegen command
 
@@ -289,7 +289,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 Test cases are the most important to maintain the quality of generated node in production use.
 Node generator outputs template file of test cases into the file, "test/node_spec.js" under the generated directory.
 You need to modify three lines, (1),(2) and (3) in the test case file.
-If Swagger definition does not contain hostname in "info" value, you need to write hostname as (4) in each test case manually.
+If Swagger specification does not contain hostname in "info" value, you need to write hostname as (4) in each test case manually.
 
     vi node-red-contrib-swagger-petstore/test/node_spec.js
 
