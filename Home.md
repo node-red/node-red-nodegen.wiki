@@ -174,7 +174,7 @@ In this case, the --version option needs to be specified to update the version n
 --keywords is a useful option for keywords of the module on flow library.
 On flow library website, visitors will search the module using the keywords.
 For example, if you want to use "petstore" as a keyword, you can specify the word using --keywords option.
-As the default, node generator uses "node-red-nodegen" as a keyword.
+As the default, Node generator uses "node-red-nodegen" as a keyword.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --keywords petstore
 
@@ -194,7 +194,7 @@ For example, the generated node which the following command outputs will be in "
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --category analysis
 
 #### Node icon
-Currently, node generator does not support --icon option to specify icon file for the generated node.
+Currently, Node generator does not support --icon option to specify icon file for the generated node.
 Therefore, you need to change the icon file manually.
 (--icon option will be supported in the future version of Node generator)
 Because the default icon file is in "icons/icon.png", you need to overwrite the icon file.
@@ -205,7 +205,7 @@ As official documentation explains, the icon should have white on a transparent 
 And icon size should also be 20 x 30.
 
 #### Node color
-In the default, node generator uses default node color defined in the node templates. If you need to change it, you can use --color option of the command line. The option value should be hexadecimal numbers ("RRGGBB" formats) which represent node color.
+In the default, Node generator uses default node color defined in the node templates. If you need to change it, you can use --color option of the command line. The option value should be hexadecimal numbers ("RRGGBB" formats) which represent node color.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --color FFFFFF
 
@@ -365,7 +365,7 @@ If your node does not support some languages, you can delete the language direct
 
 ## How to create a node from the function node
 After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
-Because node generator uses function node name as generated node's name, it is better to input node name before exporting the function node.
+Because Node generator uses function node name as generated node's name, it is better to input node name before exporting the function node.
 Node-RED saves the js file to the directory, "<Home directory>/.node-red/lib/functions/".
 Therefore, you need to specify the directory and file path as the argument of the command line.
 
@@ -428,7 +428,7 @@ In this case, the --version option needs to be specified to update the version n
 --keywords is a useful option for keywords of the module on flow library.
 On flow library website, visitors will search the module using the keywords.
 For example, if you want to use "lower-case" as a keyword, you can specify the word using --keywords option.
-As the default, node generator uses "node-red-nodegen" as a keyword.
+As the default, Node generator uses "node-red-nodegen" as a keyword.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case  
 
@@ -448,7 +448,7 @@ For example, the generated node which the following command outputs will be in "
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --category analysis
 
 #### Node icon
-Currently, node generator does not support --icon option to specify icon file for the generated node.
+Currently, Node generator does not support --icon option to specify icon file for the generated node.
 Therefore, you need to change the icon file manually.
 (--icon option will be supported in the future version of Node generator)
 Because the default icon file is in "icons/icon.png", you need to overwrite the icon file.
@@ -459,7 +459,7 @@ As official documentation explains, the icon should have white on a transparent 
 And icon size should also be 20 x 30.
 
 #### Node color
-In the default, node generator uses default node color defined in the node templates. If you need to change it, you can use --color option of the command line. The option value should be hexadecimal numbers ("RRGGBB" formats) which represent node color.
+In the default, Node generator uses default node color defined in the node templates. If you need to change it, you can use --color option of the command line. The option value should be hexadecimal numbers ("RRGGBB" formats) which represent node color.
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --color FFFFFF
 
