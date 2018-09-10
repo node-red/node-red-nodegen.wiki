@@ -1,4 +1,3 @@
-
 Node generator
 ----
 Node generator is command line tool to generate Node-RED node modules from several various sources including Swagger specification and function node's source.
@@ -12,7 +11,7 @@ There are four types of use cases for Node generator.
 
 #### (1) Connection to cloud services
 http request node can easily connect to cloud services via REST API.
-But in terms of marketing, instead of http request node, original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to usability of the node modules.
+But in terms of marketing, instead of http request node, original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to usability of the node.
 In general, cloud service providers publish Swagger definition with REST API for users to test it on Swagger UI.
 Node generator uses this Swagger definition to create nodes for connection to the cloud service.
 Therefore, cloud service providers can release their original nodes without node development cost.
@@ -141,7 +140,7 @@ Node generator will replace upper case characters and spaces with hyphen to conv
 If you want to change the default name, you can set node name using --name option.
 Especially, user needs to specify node name using --name option when "info.title" value contains a double-byte character instead of alphabet and number because Node generator cannot create node correctly.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json --name new-node-name
 
 #### Version
 As the default, Node generator uses "info.version" value as the module version number.
@@ -165,7 +164,7 @@ As the default, Node generator uses "info.version" value as the module version n
 }
 ```
 
-When you update the version number of module without incrementation of swagger definition version number, you need to specify --version option.
+When you update the version number of module without increment of swagger definition version number, you need to specify --version option.
 Especially, conflict error will occur when you publish the module which has same version number as previous published module using "npm publish" command.
 In this case, the --version option need to be specified to update the version number of module.
 
