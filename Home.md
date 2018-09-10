@@ -115,10 +115,10 @@ If you want to change the default module name, you can specify module name using
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --prefix node-red-node
 
 #### Node name
-In the case of node generated from Swagger definition, "info.title" value in Swagger definition is used as generated node's name.
+In the case of node generated from Swagger specification, "info.title" value in Swagger specification is used as generated node's name.
 Node generator will replace uppercase characters and spaces with hyphens to convert appropriate name for npm module and Node-RED node.
 
-##### Example of swagger definition
+##### Example of swagger specification
 ```
 {
   "swagger": "2.0",
@@ -145,7 +145,7 @@ Especially, a user needs to specify node name using --name option when "info.tit
 #### Version
 As the default, Node generator uses "info.version" value as the module version number.
 
-##### Example of swagger definition
+##### Example of swagger specification
 ```
 {
   "swagger": "2.0",
@@ -164,7 +164,7 @@ As the default, Node generator uses "info.version" value as the module version n
 }
 ```
 
-When you update the version number of the module without increment of swagger definition version number, you need to specify --version option.
+When you update the version number of the module without incrementing the version number in Swagger specification, you need to specify --version option.
 Especially, conflict error will occur when you publish the module which has the same version number as the previously published module using "npm publish" command.
 In this case, the --version option needs to be specified to update the version number of the module.
 
@@ -210,13 +210,13 @@ In the default, Node generator uses default node color defined in the node templ
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --color FFFFFF
 
 #### Node's information in info tab
-Node generator automatically generates the node's information in the info tab using following values in Swagger definition.
+Node generator automatically generates the node's information in the info tab using following values in Swagger specification.
 
 - info.description : Node description
 - paths.[path].[http method].summary : Method description
 - paths.[path].[http method].operationId : Method name
 
-##### Example of swagger definition
+##### Example of swagger specification
 ```
 {
   "swagger": "2.0",
