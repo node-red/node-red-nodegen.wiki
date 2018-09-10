@@ -1,6 +1,6 @@
 Node generator
 ----
-Node generator is a command line tool to generate Node-RED node modules from several various sources, including Swagger specification and function node's source.
+Node generator is a command line tool to generate Node-RED node modules from several various sources, including Swagger and function node's source.
 Using this tool, node developers can dramatically reduce their time to implement Node-RED node modules.
 
 ## Use cases
@@ -12,8 +12,8 @@ There are four types of use cases for Node generator.
 #### (1) Connection to cloud services
 The http request node can easily connect to cloud services via REST API.
 But in terms of marketing, instead of http request node, the original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to the usability of the node.
-In general, cloud service providers publish Swagger specification with REST API for users to test it on Swagger UI.
-Node generator uses this Swagger specification to create nodes for connection to the cloud service.
+In general, cloud service providers publish Swagger with REST API for users to test it on Swagger UI.
+Node generator uses this Swagger to create nodes for connection to the cloud service.
 Therefore, cloud service providers can release their original nodes without node development cost.
 
 #### (2) Reuse of the function node as original node
@@ -41,14 +41,14 @@ Because the command execution needs root permission, "sudo" is required before "
 
     npm install -g node-red-nodegen
 
-The current version of Node generator supports function node and Swagger specification as source files.
+The current version of Node generator supports function node and Swagger as source files.
 Simply, Node generator command, node-red-nodegen converts to node the file which is specified in the argument of command as follows.
 
     node-red-nodegen <source file> -> The command tool outputs the node from the source file
 
 The following documentation explains details of the method to create nodes from two types of source files.
 
- - [How to create node from Swagger specification](#how-to-create-node-from-swagger-specification)
+ - [How to create node from Swagger](#how-to-create-node-from-swagger)
  - [How to create node from function node](#how-to-create-node-from-function-node)
 
 ## Generated files which node package contains
@@ -74,8 +74,8 @@ After generating the node, Node-RED users can install it to a local Node-RED env
        |-de-DE
           |-node.json <- Message catalog for German language
 
-## How to create a node from the Swagger specification
-You can specify URL or file path of Swagger specification as the first argument of node-red-nodegen command.
+## How to create a node from the Swagger
+You can specify URL or file path of Swagger as the first argument of node-red-nodegen command.
 
 (1) Generate node using node-red-nodegen command
 
@@ -115,10 +115,10 @@ If you want to change the default module name, you can specify module name using
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --prefix node-red-node
 
 #### Node name
-In the case of node generated from Swagger specification, "info.title" value in Swagger specification is used as generated node's name.
+In the case of node generated from Swagger, "info.title" value in Swagger is used as generated node's name.
 Node generator will replace uppercase characters and spaces with hyphens to convert appropriate name for npm module and Node-RED node.
 
-##### Example of Swagger specification
+##### Example of Swagger
 ```
 {
   "swagger": "2.0",
@@ -145,7 +145,7 @@ Especially, a user needs to specify node name using --name option when "info.tit
 #### Version
 As the default, Node generator uses "info.version" value as the module version number.
 
-##### Example of Swagger specification
+##### Example of Swagger
 ```
 {
   "swagger": "2.0",
@@ -164,7 +164,7 @@ As the default, Node generator uses "info.version" value as the module version n
 }
 ```
 
-When you update the version number of the module without incrementing the version number in Swagger specification, you need to specify --version option.
+When you update the version number of the module without incrementing the version number in Swagger, you need to specify --version option.
 Especially, conflict error will occur when you publish the module which has the same version number as the previously published module using "npm publish" command.
 In this case, the --version option needs to be specified to update the version number of the module.
 
@@ -210,13 +210,13 @@ In the default, Node generator uses default node color defined in the node templ
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --color FFFFFF
 
 #### Node's information in info tab
-Node generator automatically generates the node's information in the info tab using following values in Swagger specification.
+Node generator automatically generates the node's information in the info tab using following values in Swagger.
 
 - info.description : Node description
 - paths.[path].[http method].summary : Method description
 - paths.[path].[http method].operationId : Method name
 
-##### Example of Swagger specification
+##### Example of Swagger
 ```
 {
   "swagger": "2.0",
@@ -289,7 +289,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 Test cases are the most important to maintain the quality of generated node in production use.
 Node generator outputs template file of test cases into the file, "test/node_spec.js" under the generated directory.
 You need to modify three lines, (1),(2) and (3) in the test case file.
-If Swagger specification does not contain hostname in "info" value, you need to write hostname as (4) in each test case manually.
+If Swagger does not contain hostname in "info" value, you need to write hostname as (4) in each test case manually.
 
     vi node-red-contrib-swagger-petstore/test/node_spec.js
 
