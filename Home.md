@@ -18,17 +18,17 @@ Therefore, cloud service providers can release their original nodes without node
 
 #### (2) Reuse of function node as original node
 Node-RED users use function node to write simple handling with JavaScript code.
-But sometimes they tend to add many JavaScript codes into function node when they gradually improve their flow with try and error style development.
-If this function node has useful functionality, reuse of the function node for other Node-RED users will be the best decision because other users do not need to create same functionality and are able to concentrate on the development of their other flow.
-In this case, Node generator supports development of original node from existing function node.
+But sometimes they tend to add many JavaScript codes into function node when they gradually improve their flow with trial and error method.
+If this function node has useful functionality, reuse of the such node for other Node-RED users will be the best option because other users do not need to create the same functionality and are able to concentrate on the development of their flow.
+In this case, Node generator supports the development of original node from existing function node.
 
 #### (3) Reuse of subflow as original node (future functionality)
 In terms of reuse, the unit of subflow is suitable for sharing with other Node-RED users.
 In the future, Node generator will support functionality for creating original node from subflow.
-Node-RED users can encapsulate their flow as original nodes.
+Node-RED users can encapsulate their flow as original node.
 For example, both template node which has authentication header and http request node which has URL is a typical pair which a lot of Node-RED users use to connect to cloud services.
-Node generator can generate original nodes from subflow which has the flow.
-And Node-RED users can easily share their original nodes with other Node-RED users via flow library.
+Node generator can generate original node from subflow that contains the flow.
+And Node-RED users can easily share their original node with other Node-RED users via flow library.
 
 #### (4) Connection to devices (future functionality)
 Web of Things (WoT) is standard specification to connect IoT devices.
