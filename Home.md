@@ -1,19 +1,20 @@
+
 Node generator
 ----
 Node generator is command line tool to generate Node-RED node modules from several various sources including Swagger specification and function node's source.
 Using this tool, node developers can dramatically reduce their time to implement Node-RED node modules.
 
 ## Use cases
-Node-RED is useful for rapid development without coding using existing nodes on flow library.
+Node-RED is useful for rapid development without coding using existing nodes on the [flow library](https://flows.nodered.org).
 On the other hand, once Node-RED users develop their original nodes to realize custom processing, JavaScript and HTML coding will be time consuming task.
 To solve the problem, Node generator generates original node without coding and packages it.
-There are four types of use case for Node generator.
+There are four types of use cases for Node generator.
 
 #### (1) Connection to cloud services
 http request node can easily connect to cloud services via REST API.
-But in terms of marketing, instead of http request node, original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to usability.
+But in terms of marketing, instead of http request node, original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to usability of the node modules.
 In general, cloud service providers publish Swagger definition with REST API for users to test it on Swagger UI.
-Node generator uses this Swagger definition to create nodes for connection to cloud service.
+Node generator uses this Swagger definition to create nodes for connection to the cloud service.
 Therefore, cloud service providers can release their original nodes without node development cost.
 
 #### (2) Reuse of function node as original node
