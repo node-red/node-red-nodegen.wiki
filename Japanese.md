@@ -52,8 +52,8 @@ Web of Things（WoT）は、IoTデバイスを接続するための標準仕様�
 
 以降のドキュメントでは、2種類のソースファイルからノードを生成する方法の詳細について説明します。
 
- - [Swaggerからノードを生成する方法](#how-to-create-node-from-swagger-definition)
- - [functionノードからノードを生成する方法](#how-to-create-node-from-function-node)
+ - [Swaggerからノードを生成する方法](#how-to-create-a-node-from-swagger)
+ - [functionノードからノードを生成する方法](#how-to-create-a-node-from-function-node)
 
 <a name="generated-files-which-node-package-contains"></a>
 ## ノードパッケージに含まれる生成ファイル
@@ -79,7 +79,7 @@ Node-REDユーザは、自動生成されたノードをローカルNode-RED環�
        |-de-DE
           |-node.json <- ドイツ語のメッセージカタログ
 
-<a name="how-to-create-node-from-swagger-definition"></a>
+<a name="how-to-create-a-node-from-swagger"></a>
 ## Swaggerからノードを生成する方法
 node-red-nodegenコマンドの最初の引数として、SwaggerのURLまたはファイルパスを指定できます。
 
@@ -384,7 +384,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 ノードが一部の言語をサポートしない場合は、言語ディレクトリを削除します。
 （例えば、中国語をサポートしたくない場合は、「zh-CN」ディレクトリごと削除してください）
 
-<a name="how-to-create-node-from-function-node"></a>
+<a name="how-to-create-a-node-from-function-node"></a>
 ## functionノードからノードを生成する方法
 functionノードにJavaScriptコードを記述した後、functionノードの "ライブラリへ保存..."メニューを使用して、JavaScriptコードをjsファイルとして書き出します。
 ノードジェネレータはfunctionノード名を生成ノードの名前として使用するため、functionノードをエクスポートする前にノード名を入力する方がよいでしょう。
