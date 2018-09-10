@@ -16,7 +16,7 @@ In general, cloud service providers publish Swagger with REST API for users to t
 Node generator uses this Swagger to create nodes for connection to the cloud service.
 Therefore, cloud service providers can release their original nodes without node development cost.
 
-#### (2) Reuse of the function node as original node
+#### (2) Reuse of function node as original node
 Node-RED users use the function node to write simple handling with JavaScript code.
 But sometimes they tend to add many JavaScript codes into function node when they gradually improve their flow with trial and error method.
 If this function node has useful functionality, reuse of such node for other Node-RED users will be the best option because other users do not need to create the same functionality and are able to concentrate on the development of their flow.
