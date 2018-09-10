@@ -14,8 +14,8 @@ Node-REDは、[フローライブラリ](https://flows.nodered.org)に用意さ�
 httpリクエストノードは、REST API経由でクラウドサービスに簡単に接続できます。
 しかし、マーケティングの観点から考えると、httpリスエストの代替として、クラウドサービス向けに専用に独自に開発したノードを公開することは、クラウドサービスのユーザ数を増やすために効果的です。
 なぜなら、クラウドサービスとの接続方法を詳細に解説したのノードプロパティ、ノード情報、ドキュメントがユーザビリティに貢献するためです。
-一般的に、クラウドサービスプロバイダは、ユーザーがSwagger UIでREST APIをテストできるよう、Swagger定義を公開しています。
-ノードジェネレータは、このSwagger定義を使用して、クラウドサービスへの接続用のノードを生成します。
+一般的に、クラウドサービスプロバイダは、ユーザーがSwagger UIでREST APIをテストできるよう、Swaggerを公開しています。
+ノードジェネレータは、このSwaggerを使用して、クラウドサービスへの接続用のノードを生成します。
 従って、クラウドサービスプロバイダーは、ノード開発コストなしで独自のノードを公開できるようになります。
 
 #### (2) functionノードを独自のノードとして再利用
@@ -45,14 +45,14 @@ Web of Things（WoT）は、IoTデバイスを接続するための標準仕様�
 
     npm install -g node-red-nodegen
 
-ノードジェネレータの現在のバージョンは、functionノードとSwagger定義をソースファイルとしてサポートしています。
+ノードジェネレータの現在のバージョンは、functionノードとSwaggerをソースファイルとしてサポートしています。
 ノードジェネレータのコマンド、node-red-nodegenは、以下のようにコマンドの引数で指定されたファイルをノードに変換します。
 
     node-red-nodegen <source file> -> コマンドツールは、ソースファイルからノードを出力します
 
 以降のドキュメントでは、2種類のソースファイルからノードを生成する方法の詳細について説明します。
 
- - [Swagger定義からノードを生成する方法](#how-to-create-node-from-swagger-definition)
+ - [Swaggerからノードを生成する方法](#how-to-create-node-from-swagger-definition)
  - [functionノードからノードを生成する方法](#how-to-create-node-from-function-node)
 
 <a name="generated-files-which-node-package-contains"></a>
@@ -80,8 +80,8 @@ Node-REDユーザは、自動生成されたノードをローカルNode-RED環�
           |-node.json <- ドイツ語のメッセージカタログ
 
 <a name="how-to-create-node-from-swagger-definition"></a>
-## Swagger定義からノードを生成する方法
-node-red-nodegenコマンドの最初の引数として、Swagger定義のURLまたはファイルパスを指定できます。
+## Swaggerからノードを生成する方法
+node-red-nodegenコマンドの最初の引数として、SwaggerのURLまたはファイルパスを指定できます。
 
 (1) node-red-nodegenコマンドを使用してノードを生成する
 
@@ -121,10 +121,10 @@ Node-REDを起動すると、Node-REDフローエディタのパレットに生�
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --prefix node-red-node
 
 #### ノード名
-Swagger定義から生成されたノードの場合、Swagger定義の "info.title"値が生成ノードの名前として使用されます。
+Swaggerから生成されたノードの場合、Swaggerの "info.title"値が生成ノードの名前として使用されます。
 ノードジェネレータは、npmモジュールとNode-REDノードで利用できる適切な名前を変換するために、大文字とスペースをハイフンに置き換えます。
 
-##### Swagger定義の例
+##### Swaggerの例
 ```
 {
   "swagger": "2.0",
@@ -151,7 +151,7 @@ Swagger定義から生成されたノードの場合、Swagger定義の "info.ti
 #### バージョン
 デフォルトでは、ノードジェネレータはモジュールのバージョン番号として "info.version"値を使用します。
 
-##### Swagger定義の例
+##### Swaggerの例
 ```
 {
   "swagger": "2.0",
@@ -170,7 +170,7 @@ Swagger定義から生成されたノードの場合、Swagger定義の "info.ti
 }
 ```
 
-Swagger定義のバージョン番号をインクリメントせずにモジュールのバージョン番号を更新する場合は、--versionオプションを指定する必要があります。
+Swaggerのバージョン番号をインクリメントせずにモジュールのバージョン番号を更新する場合は、--versionオプションを指定する必要があります。
 特に、"npm publish"コマンドを使用して、以前公開したモジュールと同じバージョン番号を持つモジュールを公開すると、競合エラーが発生します。
 この場合、モジュールのバージョン番号を更新するには、--versionオプションを指定する必要があります。
 
@@ -231,13 +231,13 @@ Node-REDフローエディタのパレットでは、生成されたノードは
 ノードの色を変更するには、 この"#C0DEED"をノードの色を表す他の16進数に変更する必要があります。
 
 #### 情報タブ内のノードの情報
-ノードジェネレータは、Swagger定義の次の値を使用して、情報タブにノードの情報を自動的に生成します。
+ノードジェネレータは、Swaggerの次の値を使用して、情報タブにノードの情報を自動的に生成します。
 
 - info.description : ノードの説明
 - paths.[path].[http method].summary : メソッドの説明
 - paths.[path].[http method].operationId : メソッド名
 
-##### Swagger定義の例
+##### Swaggerの例
 ```
 {
   "swagger": "2.0",
@@ -310,7 +310,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 テストケースは、本番環境で利用するノードの品質を維持するために最も重要です。
 ノードジェネレータは、生成されたディレクトリの下にあるファイル "test/node_spec.js"にテストケースのテンプレートファイルを出力します。
 テストケースファイルでは、以下の（1）、（2）、（3）の3行を変更する必要があります。
-もし、Swagger定義の "info"値にホスト名が含まれていない場合は、各テストケースに手動でホスト名を（4）に記述する必要があります。
+もし、Swaggerの"info"値にホスト名が含まれていない場合は、各テストケースに手動でホスト名を（4）に記述する必要があります。
 
     vi node-red-contrib-swagger-petstore/test/node_spec.js
 
