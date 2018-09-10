@@ -131,7 +131,7 @@ Swaggerから生成されたノードの場合、Swaggerの "info.title"値が�
   "info": {
     "description": "This is a sample server Petstore server.",
     "version": "1.0.0",
-    "title": "Swagger Petstore",  <- ノードジェネレータはこの値を「swagger-petstore」に変換し、ノード名として使用します。
+    "title": "Swagger Petstore",  <- ノードジェネレータは、この値を「swagger-petstore」に変換し、ノード名として使用します。
     "license": {
       "name": "Apache 2.0",
       "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
