@@ -5,7 +5,7 @@
 
 <a name="use-cases"></a>
 ## 利用ケース
-Node-REDは、フローライブラリに用意されているノードを使用し、コーディングすることなく迅速な開発ができることが利点です。
+Node-REDは、[フローライブラリ](https://flows.nodered.org)に用意されているノードを使用し、コーディングすることなく迅速な開発ができることが利点です。
 しかし、独自の処理を実現するために、Node-REDユーザがノードを開発すると、JavaScriptとHTMLのコーディングに時間がかかり、迅速な開発ができるNode-REDの利点が薄れてしまいます。
 この問題を解決するために、ノードジェネレータはコーディングなしで独自のノードを自動生成し、パッケージ化します。
 以下の通り、ノードジェネレータには4つの利用ケースがあります。
@@ -73,9 +73,9 @@ Node-REDユーザは、自動生成されたノードをローカルNode-RED環�
        |-en-US
           |-node.json <- 英語のメッセージカタログ
        |-ja
-          |-node.json <- Message catalog for Japanese language
-       |-zh-CN
           |-node.json <- 日本語のメッセージカタログ
+       |-zh-CN
+          |-node.json <- 中国語のメッセージカタログ
        |-de-DE
           |-node.json <- ドイツ語のメッセージカタログ
 
@@ -146,7 +146,7 @@ Swagger定義から生成されたノードの場合、Swagger定義の "info.ti
 デフォルト名を変更する場合は、--nameオプションを使用してノード名を設定できます。
 特に、"info.title"の値にアルファベットと数字の代わりに2バイト文字が含まれる場合、ノードジェネレータがノードを正しく生成できないため、--nameオプションを使用してノード名を指定する必要があります。
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json --name new-node-name
 
 #### バージョン
 デフォルトでは、ノードジェネレータはモジュールのバージョン番号として "info.version"値を使用します。
