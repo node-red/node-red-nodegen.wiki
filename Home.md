@@ -4,7 +4,7 @@ Node generator is a command line tool to generate Node-RED node modules from sev
 Using this tool, node developers can dramatically reduce their time to implement Node-RED node modules.
 
 ## Use cases
-Node-RED is useful for rapid development without coding using existing nodes in the [flow library](https://flows.nodered.org).
+Node-RED is useful for rapid development using existing nodes in the [flow library](https://flows.nodered.org).
 On the other hand, once Node-RED users develop their original nodes to realize custom processing, JavaScript and HTML coding will be a time-consuming task.
 To solve the problem, the Node generator generates original nodes without coding and packages it.
 There are four types of use cases for Node generator.
