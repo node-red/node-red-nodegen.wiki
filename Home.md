@@ -1,17 +1,17 @@
 Node generator
 ----
-Node generator is command line tool to generate Node-RED node modules from several various sources including Swagger specification and function node's source.
+Node generator is a command line tool to generate Node-RED node modules from several various sources, including Swagger specification and function node's source.
 Using this tool, node developers can dramatically reduce their time to implement Node-RED node modules.
 
 ## Use cases
 Node-RED is useful for rapid development without coding using existing nodes on the [flow library](https://flows.nodered.org).
-On the other hand, once Node-RED users develop their original nodes to realize custom processing, JavaScript and HTML coding will be time consuming task.
-To solve the problem, Node generator generates original node without coding and packages it.
+On the other hand, once Node-RED users develop their original nodes to realize custom processing, JavaScript and HTML coding will be a time-consuming task.
+To solve the problem, Node generator generates original nodes without coding and packages it.
 There are four types of use cases for Node generator.
 
 #### (1) Connection to cloud services
 http request node can easily connect to cloud services via REST API.
-But in terms of marketing, instead of http request node, original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to usability of the node.
+But in terms of marketing, instead of http request node, the original node for the cloud services will be effective to increase the number of users because details of node properties, node information and documents will contribute to the usability of the node.
 In general, cloud service providers publish Swagger definition with REST API for users to test it on Swagger UI.
 Node generator uses this Swagger definition to create nodes for connection to the cloud service.
 Therefore, cloud service providers can release their original nodes without node development cost.
@@ -19,29 +19,29 @@ Therefore, cloud service providers can release their original nodes without node
 #### (2) Reuse of function node as original node
 Node-RED users use function node to write simple handling with JavaScript code.
 But sometimes they tend to add many JavaScript codes into function node when they gradually improve their flow with trial and error method.
-If this function node has useful functionality, reuse of the such node for other Node-RED users will be the best option because other users do not need to create the same functionality and are able to concentrate on the development of their flow.
-In this case, Node generator supports the development of original node from existing function node.
+If this function node has useful functionality, reuse of such node for other Node-RED users will be the best option because other users do not need to create the same functionality and are able to concentrate on the development of their flow.
+In this case, Node generator supports the development of the original node from existing function node.
 
 #### (3) Reuse of subflow as original node (future functionality)
 In terms of reuse, the unit of subflow is suitable for sharing with other Node-RED users.
-In the future, Node generator will support functionality for creating original node from subflow.
+In the future, Node generator will support functionality for creating the original node from subflow.
 Node-RED users can encapsulate their flow as original node.
-For example, both template node which has authentication header and http request node which has URL is a typical pair which a lot of Node-RED users use to connect to cloud services.
+For example, both template node which has an authentication header and http request node which has URL is a typical pair which a lot of Node-RED users use to connect to cloud services.
 Node generator can generate original node from subflow that contains the flow.
 And Node-RED users can easily share their original node with other Node-RED users via flow library.
 
 #### (4) Connection to devices (future functionality)
-Web of Things (WoT) is standard specification to connect IoT devices.
+Web of Things (WoT) is a standard specification to connect IoT devices.
 Node generator will support Web of Things description to create original nodes.
 Currently, there are [a slide](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/images/Plugfest-Bundang-WoT.pdf) and [screenshot](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/result-hitachi.md) of the prototype implementation on GitHub.
 
 ## How to use Node generator
-To install Node generator to local environment, users need to input the following "npm install" command on command prompt (Windows) or terminal (macOS/Linux).
+To install Node generator to a local environment, users need to input the following "npm install" command on command prompt (Windows) or terminal (macOS/Linux).
 Because the command execution needs root permission, "sudo" is required before "npm install" command on macOS or Linux environment.
 
     npm install -g node-red-nodegen
 
-Current version of node generator supports function node and Swagger definition as source file.
+The current version of node generator supports function node and Swagger definition as source file.
 Simply, Node generator command, node-red-nodegen converts to node the file which is specified in argument of command as follows.
 
     node-red-nodegen <source file> -> The command tool outputs the node from the source file
