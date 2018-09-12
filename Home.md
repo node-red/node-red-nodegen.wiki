@@ -75,7 +75,7 @@ After generating the node, Node-RED users can install it to a local Node-RED env
           |-node.json <- Message catalog for German language
 
 ## How to create a node from Swagger
-You can specify URL or file path of Swagger as the first argument of node-red-nodegen command.
+You can specify URL or file path of Swagger as the first argument of the node-red-nodegen command.
 
 (1) Generate node using node-red-nodegen command
 
@@ -104,7 +104,7 @@ Node-RED users typically import generated node to the palette of Node-RED flow e
     node-red
 
 After starting Node-RED, you can see the generated node on the palette of Node-RED flow editor.
-If you want to customize the generated node, the following procedures and command line options will be helpful.
+If you want to customize the generated ode, the following procedures and command line options will be helpful.
 
 #### Module name
 Node generator uses "node-red-contrib-" as default prefix of the module name.
@@ -464,7 +464,7 @@ In the default, Node generator uses default node color defined in the node templ
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --color FFFFFF
 
 #### Node's information in info tab
-Node generator outputs the template of node information into node.html file.
+Node generator outputs the template of node information into the node.html file.
 You need to modify the template along with your node.
 (Node developer will be able to use node description property to use node information in the future version of Node-RED and Node generator)
 
