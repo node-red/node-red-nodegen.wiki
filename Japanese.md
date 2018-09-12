@@ -401,7 +401,7 @@ Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディ
 
 Node-REDユーザは通常、以下の手順で生成したノードをNode-REDフローエディタのパレットにインポートします。
 
-(3) 生成されたノードのディレクトリにディレクトリを変更
+(3) 生成したノードのディレクトリにディレクトリを変更
 
     cd node-red-contrib-lower-case
 
@@ -421,8 +421,8 @@ Node-REDユーザは通常、以下の手順で生成したノードをNode-RED�
 
     node-red
 
-Node-REDを起動すると、Node-REDフローエディタのパレットに生成されたノードが表示されます。
-生成されたノードをカスタマイズする場合は、次の手順やコマンドラインオプションが役立ちます。
+Node-REDを起動すると、Node-REDフローエディタのパレットに生成したノードが表示されます。
+生成したノードをカスタマイズする場合は、次の手順やコマンドラインオプションが役立ちます。
 
 #### モジュール名
 ノードジェネレータは、モジュール名のデフォルトのプレフィックスとして "node-red-contrib-"を使用します。
@@ -458,12 +458,12 @@ functionノードの場合、functionノード内のノード名を、生成さ�
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function
 
-生成されたノードを公開する前に "--keywords node-red"を指定すると、ノードはフローライブラリに登録され、Node-REDフローエディタでノードをインストールできます。
+生成商品たノードを公開する前に "--keywords node-red"を指定すると、ノードはフローライブラリに登録され、Node-REDフローエディタでノードをインストールできます。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function,node-red
 
 #### カテゴリ
-Node-REDフローエディタのパレットでは、生成されたノードはデフォルトとして機能カテゴリに配置されます。
+Node-REDフローエディタのパレットでは、生成したノードはデフォルトとして機能カテゴリに配置されます。
 カテゴリを変更したり、カテゴリ名に製品名を使用したりしたい場合は、--categoryオプションを用います。
 例えば、次のコマンドが出力する生成ノードは、Node-REDフローエディタの「分析」カテゴリに配置されます。
 
@@ -539,9 +539,9 @@ Node-REDフローエディタのパレットでは、生成されたノードは
 ```
 
 テンプレートには、ノードの説明と3つのセクションのサマリーがあります。
-Inputセクションには、入力されたメッセージの情報を記載します。
-Outputセクションには、出力されたメッセージの情報を記載します。
-Detailsセクションには、生成されたノードの追加情報を記載します。
+Inputセクションには、入力するメッセージの情報を記載します。
+Outputセクションには、出力したメッセージの情報を記載します。
+Detailsセクションには、生成したノードの追加情報を記載します。
 
 #### README
 ノードの詳細を説明するには、README.mdファイルにドキュメントを書く必要があります。
@@ -566,7 +566,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 
 #### テストケース
 テストケースは、本番環境で使用するノードの品質を維持するために最も重要です。
-ノードジェネレータは、生成されたディレクトリの下にあるファイル"test/node_spec.js"にテストケースのテンプレートファイルを出力します。
+ノードジェネレータは、生成したディレクトリの下にあるファイル"test/node_spec.js"にテストケースのテンプレートファイルを出力します。
 テストケースファイルでは、（1）と（2）の2行を修正する必要があります。
 
     vi node-red-contrib-lower-case/test/node_spec.js
@@ -589,9 +589,9 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
     });
 ```
 
-この例では、生成されたノードは大文字を小文字に変換します。
+この例では、生成したノードは大文字を小文字に変換します。
 従って、入力メッセージは「AbCd」であり、出力メッセージは「abcd」です。
-テストケースを実行したい場合は、ノードが生成されたディレクトリの下で"npm test"コマンドを実行します。
+テストケースを実行したい場合は、ノードが生成したディレクトリの下で"npm test"コマンドを実行します。
 
     cd node-red-contrib-lower-case
     npm install
