@@ -426,7 +426,7 @@ Node-REDを起動すると、Node-REDフローエディタのパレットに生�
 
 #### モジュール名
 ノードジェネレータは、モジュール名のデフォルトのプレフィックスとして "node-red-contrib-"を使用します。
-従って、ノード名が "lower-case"の場合、モジュール名は "node-red-contrib-lower-case"になります。
+したがって、ノード名が "lower-case"の場合、モジュール名は "node-red-contrib-lower-case"になります。
 デフォルトのモジュール名を変更したい場合は、--module又は--prefixオプションを使用してモジュール名を指定できます。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --module node-red-node-lower-case
@@ -590,7 +590,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 ```
 
 この例では、生成したノードは大文字を小文字に変換します。
-従って、入力メッセージは「AbCd」であり、出力メッセージは「abcd」です。
+したがって、入力メッセージは「AbCd」であり、出力メッセージは「abcd」です。
 テストケースを実行したい場合は、ノードが生成したディレクトリの下で"npm test"コマンドを実行します。
 
     cd node-red-contrib-lower-case
