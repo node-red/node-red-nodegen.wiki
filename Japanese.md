@@ -5,7 +5,7 @@
 
 <a name="use-cases"></a>
 ## 利用ケース
-Node-REDには、[フローライブラリ](https://flows.nodered.org)に用意されているノードを使用し、コーディングすることなく迅速な開発ができるという利点があります。
+Node-REDには、[フローライブラリ](https://flows.nodered.org)に存在するノードを使用し、コーディングすることなく迅速な開発ができるという利点があります。
 しかし、独自の処理を実現するために、Node-REDユーザがノードを開発すると、JavaScriptとHTMLのコーディングに時間がかかり、迅速な開発ができるNode-REDの利点が薄れてしまいます。
 この問題を解決するために、ノードジェネレータはコーディングなしで独自のノードを自動生成し、パッケージ化します。
 以下の通り、ノードジェネレータには4つの利用ケースがあります。
@@ -284,8 +284,8 @@ Node-REDフローエディタのパレットでは、生成したノードはデ
 ```
 
 #### README
-ノードの詳細を説明するには、README.mdファイルにドキュメントを書く必要があります。
-フローライブラリにノードを公開すると、ドキュメントはフローライブラリのWebサイトで使用されます。
+ノードの詳細を説明は、README.mdというファイルに書きます。 
+フローライブラリにノードを公開すると、フローライブラリのWebサイトは、ノードのページで本ファイルを表示します。
 ノードジェネレータはREADME.mdのテンプレートを出力するので、ファイルを変更するだけです。
 
     vi node-red-contrib-swagger-petstore/README.md
@@ -308,9 +308,9 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 
 #### テストケース
 テストケースは、本番環境で利用するノードの品質を維持するために最も重要です。
-ノードジェネレータは、生成されたディレクトリの下にあるファイル "test/node_spec.js"にテストケースのテンプレートファイルを出力します。
-テストケースファイルでは、以下の（1）、（2）、（3）の3行を変更する必要があります。
-もし、Swaggerの"info"値にホスト名が含まれていない場合は、各テストケースに手動でホスト名を（4）に記述する必要があります。
+ノードジェネレータは、生成したディレクトリの下にあるファイル "test/node_spec.js"にテストケースのテンプレートファイルを出力します。
+テストケースファイルでは、以下の（1）、（2）、（3）の3行を変更します。
+もし、Swaggerの"info"値にホスト名を含まない場合は、各テストケースに手動でホスト名を（4）に記述します。
 
     vi node-red-contrib-swagger-petstore/test/node_spec.js
 
@@ -319,7 +319,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
         var flow = [
             { id: 'n1', type: 'swagger-petstore', name: 'swagger-petstore',
                 method: 'addPet',
-                addPet_body: '<node property>', // (1) ノードのプロパティを定義する
+                addPet_body: '<node property>', // (1) ノードのプロパティを定義
                 wires: [['n3']]
             },
             { id: 'n3', type: 'helper' }
@@ -329,13 +329,13 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
             var n1 = helper.getNode('n1');
             n3.on('input', function (msg) {
                 try {
-                    msg.should.have.property('payload', { "id": 4513 }); // (3) 出力メッセージを定義する
+                    msg.should.have.property('payload', { "id": 4513 }); // (3) 出力メッセージを定義
                     done();
                 } catch (e) {
                     done(e);
                 }
             });
-            n1.receive({ payload: { "id": 4513 } }); // (2) 入力メッセージを定義する
+            n1.receive({ payload: { "id": 4513 } }); // (2) 入力メッセージを定義
         });
     });
 ```
@@ -581,10 +581,10 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
             var n2 = helper.getNode("n2");
             var n1 = helper.getNode("n1");
             n2.on("input", function (msg) {
-                msg.should.have.property('payload', 'abcd'); // (2) 出力メッセージを定義する
+                msg.should.have.property('payload', 'abcd'); // (2) 出力メッセージを定義
                 done();
             });
-            n1.receive({ payload: "AbCd" }); // (1) 入力メッセージを定義する
+            n1.receive({ payload: "AbCd" }); // (1) 入力メッセージを定義
         });
     });
 ```
