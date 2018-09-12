@@ -340,10 +340,10 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
     });
 ```
 
-この例では、生成されたノードはペットストアのREST APIにデータ"{ "id": 4513 }"を送信します。
-そして、REST APIは同じデータ"{ "id": 4513 }"を返します。
-従って、入力メッセージと出力メッセージは同じです。
-テストケースを実行したい場合は、ノードが生成されたディレクトリの下で"npm test"コマンドを実行します。
+この例では、生成したノードはペットストアのREST APIにデータ"{ "id": 4513 }"を送信します。
+そして、REST APIは同じデータ"{ "id": 4513 }"を戻します。
+したがって、入力メッセージと出力メッセージは同じです。
+テストケースを実行したい場合は、ノードが生成したディレクトリの下で"npm test"コマンドを実行します。
 
     cd node-red-contrib-swagger-petstore
     npm install
@@ -389,7 +389,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 functionノードにJavaScriptコードを記述した後、functionノードの "ライブラリへ保存..."メニューを使用して、JavaScriptコードをjsファイルとして書き出します。
 ノードジェネレータはfunctionノード名を生成ノードの名前として使用するため、functionノードをエクスポートする前にノード名を入力する方がよいでしょう。
 Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディレクトリに保存します。
-従って、このディレクトリとファイルパスをコマンドラインの引数として指定する必要があります。
+したがって、このディレクトリとファイルパスをコマンドラインの引数として指定します。
 
 (1) functionノードをjsファイルとしてエクスポート
 
@@ -399,7 +399,7 @@ Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディ
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js
 
-Node-REDユーザは通常、以下の手順で生成されたノードをNode-REDフローエディタのパレットにインポートします。
+Node-REDユーザは通常、以下の手順で生成したノードをNode-REDフローエディタのパレットにインポートします。
 
 (3) 生成されたノードのディレクトリにディレクトリを変更
 
