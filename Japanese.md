@@ -14,9 +14,9 @@ Node-REDには、[フローライブラリ](https://flows.nodered.org)に存在�
 httpリクエストノードは、REST API経由でクラウドサービスに簡単に接続できます。
 しかし、マーケティングの観点から考えると、httpリスエストの代替として、クラウドサービス向けに専用に独自に開発したノードを公開することは、クラウドサービスのユーザ数を増やすために効果的です。
 なぜなら、クラウドサービスとの接続方法を詳細に解説したノードプロパティ、ノード情報、ドキュメントがユーザビリティに貢献するためです。
-一般的に、クラウドサービスプロバイダは、ユーザーがSwagger UIでREST APIをテストできるよう、Swaggerを公開しています。
+一般的に、クラウドサービスプロバイダは、ユーザがSwagger UIでREST APIをテストできる様、Swaggerを公開しています。
 ノードジェネレータは、このSwaggerを使用して、クラウドサービスへの接続用のノードを生成します。
-したがって、クラウドサービスプロバイダーは、ノード開発コストなしで独自のノードを公開できるようになります。
+したがって、クラウドサービスプロバイダは、ノード開発コストなしで独自のノードを公開できる様になります。
 
 #### (2) functionノードを独自のノードとして再利用
 Node-REDユーザは、functionノードにJavaScriptコードを記述し、簡単な処理を動作させています。
@@ -26,10 +26,10 @@ Node-REDユーザは、functionノードにJavaScriptコードを記述し、簡
 ノードジェネレータは、この様なニーズを満たすために、既存のfunctionノードから独自のノードの開発する作業を助けます。
 
 #### (3) サブフローを独自のノードとして再利用（将来機能）
-他のNode-REDユーザーとフローを共有するには、サブフローの単位で行うのが最適です。
+他のNode-REDユーザとフローを共有するには、サブフローの単位で行うのが最適です。
 将来、ノードジェネレータは、サブフローから独自のノードを生成する機能をサポートします。
-Node-REDユーザは、サブフローを独自のノードとしてカプセル化できるようになります。
-例えば、認証ヘッダーを持つtemplateノードとURLを持つhttp requestノードは、多くのNode-REDユーザーがクラウドサービスに接続するために使用する典型的なペアです。
+Node-REDユーザは、サブフローを独自のノードとしてカプセル化できる様になります。
+例えば、認証ヘッダを持つtemplateノードとURLを持つhttp requestノードは、多くのNode-REDユーザがクラウドサービスに接続するために使用する典型的なペアです。
 ノードジェネレータは、この様なフローを含むサブフローから独自のノードを生成できます。
 そして、Node-REDユーザは、フローライブラリを介して、生成したノードを他のNode-REDユーザと容易に共有できます。
 
@@ -46,7 +46,7 @@ Web of Things (WoT)は、IoTデバイスを接続するための標準仕様で�
     npm install -g node-red-nodegen
 
 ノードジェネレータの現在のバージョンは、functionノードとSwaggerをソースファイルとしてサポートしています。
-ノードジェネレータのコマンドであるnode-red-nodegenは、以下のようにコマンドの引数で指定したファイルをノードに変換します。
+ノードジェネレータのコマンドであるnode-red-nodegenは、以下の様にコマンドの引数で指定したファイルをノードに変換します。
 
     node-red-nodegen <source file> -> コマンドツールは、ソースファイルからノードを出力します
 
@@ -109,7 +109,7 @@ Node-REDユーザは通常、以下の手順で生成したノードをNode-RED�
 
     node-red
 
-Node-REDを起動すると、Node-REDフローエディタのパレットは生成したノードが表示します。
+Node-REDを起動すると、Node-REDフローエディタはパレットに生成したノードが表示します。
 生成したノードをカスタマイズする場合は、次の手順やコマンドラインオプションが役立ちます。
 
 #### モジュール名
@@ -221,7 +221,7 @@ Node-REDフローエディタのパレットでは、生成したノードはデ
 <script type="text/javascript">
     RED.nodes.registerType('swagger-petstore', {
         category: 'function',
-        color: '#89bf04',    <- ノードの色を変更する場合は、この値を変更します。
+        color: '#89bf04',    <- ノードの色を変更する場合は、この値を変更
         defaults: {
             method: { value: "" },
             ...
@@ -242,7 +242,7 @@ Node-REDフローエディタのパレットでは、生成したノードはデ
 {
   "swagger": "2.0",
   "info": {
-    "description": "This is a sample server Petstore server.",  <- ノードジェネレータは、この値をノードの説明として使用します。
+    "description": "This is a sample server Petstore server.",  <- ノードジェネレータは、この値をノードの説明として使用
     "version": "1.0.0",
     "title": "Swagger Petstore",
     "license": {
@@ -259,7 +259,7 @@ Node-REDフローエディタのパレットでは、生成したノードはデ
         "tags": [
           "pet"
         ],
-        "summary": "Add a new pet to the store",  <- ノードジェネレータは、この値をメソッドの説明として使用します。
+        "summary": "Add a new pet to the store",  <- ノードジェネレータは、この値をメソッドの説明として使用
         "description": "",
         "operationId": "addPet",  <- ノードジェネレータはこの値をメソッド名として使用します。
   ...
@@ -273,10 +273,10 @@ Node-REDフローエディタのパレットでは、生成したノードはデ
 ```html:
 <script type="text/x-red" data-help-name="swagger-petstore">
 
-    <p>This is a sample server Petstore server.</p>   <- ノードの説明を変更する
+    <p>This is a sample server Petstore server.</p>   <- ノードの説明を変更
     <h2>Methods</h2>
-        <h3>addPet</h3>                               <- メソッド名を変更する
-        <h4>Add a new pet to the store</h4>           <- メソッドの説明を変更する
+        <h3>addPet</h3>                               <- メソッド名を変更
+        <h4>Add a new pet to the store</h4>           <- メソッドの説明を変更
         ...
         <h3>deleteUser</h3>
         <h4>This can only be done by the logged in user.</h4>
@@ -421,7 +421,7 @@ Node-REDユーザは通常、以下の手順で生成したノードをNode-RED�
 
     node-red
 
-Node-REDを起動すると、Node-REDフローエディタのパレットに生成したノードが表示されます。
+Node-REDを起動すると、Node-REDフローエディタはパレットに生成したノードが表示します。
 生成したノードをカスタマイズする場合は、次の手順やコマンドラインオプションが役立ちます。
 
 #### モジュール名
@@ -440,9 +440,9 @@ functionノードの場合、functionノード内のノード名を、生成さ�
 
 #### バージョン
 デフォルトでは、モジュールのバージョン番号は常に"0.0.1"です。
-モジュールのバージョン番号を更新するときは、--versionオプションを指定する必要があります。
+モジュールのバージョン番号を更新するときは、--versionオプションを指定します。
 特に、"npm publish"コマンドを使用して、以前公開したモジュールと同じバージョン番号を持つモジュールを公開すると、競合エラーが発生します。
-この場合、モジュールのバージョン番号を更新するには、--versionオプションを指定する必要があります。
+この場合、モジュールのバージョン番号を更新するには、--versionオプションを指定します。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --version 0.0.2
 
@@ -458,14 +458,14 @@ functionノードの場合、functionノード内のノード名を、生成さ�
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function
 
-生成商品たノードを公開する前に "--keywords node-red"を指定すると、ノードはフローライブラリに登録され、Node-REDフローエディタでノードをインストールできます。
+生成したノードを公開する前に "--keywords node-red"を指定すると、ノードはフローライブラリに登録でき、Node-REDフローエディタでノードをインストールできます。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function,node-red
 
 #### カテゴリ
-Node-REDフローエディタのパレットでは、生成したノードはデフォルトとして機能カテゴリに配置されます。
+Node-REDフローエディタのパレットでは、生成したノードはデフォルトとして機能カテゴリに入ります。
 カテゴリを変更したり、カテゴリ名に製品名を使用したりしたい場合は、--categoryオプションを用います。
-例えば、次のコマンドが出力する生成ノードは、Node-REDフローエディタの「分析」カテゴリに配置されます。
+例えば、次のコマンドが出力するノードは、Node-REDフローエディタの「分析」カテゴリに入ります。
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --category analysis
 
@@ -506,11 +506,11 @@ Node-REDフローエディタのパレットでは、生成したノードはデ
 ```
 
 "RED.nodes.registerType()"は、"color:"#C0DEED""という色の設定を持っています。
-ノードの色を変更するには、 この"#C0DEED"をノードの色を他の16進数の文字列置き換えます。
+ノードの色を変更するには、 この"#C0DEED"をノードの色を他の16進数の文字列に置き換えます。
 
 #### 情報タブ内のノードの情報
 ノードジェネレータはノード情報のテンプレートをnode.htmlファイルに出力します。
-ノードとともにテンプレートを変更する必要があります。
+ノードとともにテンプレートを変更します。
 （将来のバージョンのNode-REDとノードジェネレータでは、ノード開発者はノード記述プロパティを使用して、ノード情報を指定できます）
 
     vi node-red-contrib-lower-case/node.html
@@ -544,8 +544,8 @@ Outputセクションには、出力したメッセージの情報を記載し�
 Detailsセクションには、生成したノードの追加情報を記載します。
 
 #### README
-ノードの詳細を説明するには、README.mdファイルにドキュメントを書く必要があります。
-フローライブラリにノードを公開すると、ドキュメントはフローライブラリのWebサイトで使用されます。
+ノードの詳細を説明は、README.mdというファイルに書きます。
+フローライブラリにノードを公開すると、フローライブラリのWebサイトは、ノードのページで本ファイルを表示します。
 ノードジェネレータはREADME.mdのテンプレートを出力するので、ファイルを変更するだけです。
 
     vi node-red-contrib-lower-case/README.md
@@ -567,7 +567,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 #### テストケース
 テストケースは、本番環境で使用するノードの品質を維持するために最も重要です。
 ノードジェネレータは、生成したディレクトリの下にあるファイル"test/node_spec.js"にテストケースのテンプレートファイルを出力します。
-テストケースファイルでは、（1）と（2）の2行を修正する必要があります。
+テストケースファイルでは、（1）と（2）の2行を修正します。
 
     vi node-red-contrib-lower-case/test/node_spec.js
 
