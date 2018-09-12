@@ -33,7 +33,7 @@ And Node-RED users can easily share their original node with other Node-RED user
 #### (4) Connection to devices (future functionality)
 Web of Things (WoT) is a standard specification to connect IoT devices.
 Node generator will support Web of Things description to create original nodes.
-Currently, there are [a slide](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/images/Plugfest-Bundang-WoT.pdf) and [screenshot](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/result-hitachi.md) of the prototype implementation on GitHub.
+Currently, there are [the slide](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/images/Plugfest-Bundang-WoT.pdf) and [the screenshot](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/result-hitachi.md) of the prototype implementation on GitHub.
 
 ## How to use Node generator
 To install Node generator to a local environment, users need to input the following "npm install" command on command prompt (Windows) or terminal (macOS/Linux).
