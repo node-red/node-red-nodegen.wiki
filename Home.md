@@ -36,13 +36,13 @@ Node generator will support Web of Things description to create original nodes.
 Currently, there are [the slide](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/images/Plugfest-Bundang-WoT.pdf) and [the screenshot](https://github.com/w3c/wot/blob/master/plugfest/2018-bundang/result-hitachi.md) of the prototype implementation on GitHub.
 
 ## How to use Node generator
-To install Node generator to a local environment, users need to input the following "npm install" command on command prompt (Windows) or terminal (macOS/Linux).
+To install Node generator to your local PC, you need to input the following "npm install" command on command prompt (Windows) or terminal (macOS/Linux).
 Because the command execution needs root permission, "sudo" is required before "npm install" command on macOS or Linux environment.
 
     npm install -g node-red-nodegen
 
 The current version of Node generator supports function node and Swagger as source files.
-Simply, Node generator command, node-red-nodegen converts to node the file which is specified in the argument of command as follows.
+Simply, Node generator command, node-red-nodegen converts to node from the file which is specified in the argument of the command as follows.
 
     node-red-nodegen <source file> -> The command tool outputs the node from the source file
 
