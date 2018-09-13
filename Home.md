@@ -280,7 +280,7 @@ This is a sample server Petstore server.
 Install
 -------
 
-Run the following command in your Node-RED home directory - typically `~/.node-red`
+Run the following command in your Node-RED home directory, typically `~/.node-red`
 
         npm install node-red-contrib-swagger-petstore
 ```
@@ -514,7 +514,7 @@ Node-RED node for lower case
 Install
 -------
 
-Run the following command in your Node-RED home directory - typically `~/.node-red`
+Run the following command in your Node-RED home directory, typically `~/.node-red`
 
         npm install node-red-contrib-lower-case
 ```
