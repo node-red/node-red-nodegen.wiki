@@ -138,7 +138,7 @@ Node generator will replace uppercase characters and spaces with hyphens to conv
 ```
 
 If you want to change the default name, you can set node name using --name option.
-Especially, a user needs to specify node name using --name option when "info.title" value contains a double-byte character instead of alphabet and number because Node generator cannot create node correctly.
+Especially, you need to specify node name using --name option when "info.title" value contains a double-byte character instead of alphabet and number because Node generator cannot create node correctly.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --name new-node-name
 
@@ -280,7 +280,7 @@ This is a sample server Petstore server.
 Install
 -------
 
-Run the following command in your Node-RED user directory - typically `~/.node-red`
+Run the following command in your Node-RED home directory - typically `~/.node-red`
 
         npm install node-red-contrib-swagger-petstore
 ```
@@ -514,7 +514,7 @@ Node-RED node for lower case
 Install
 -------
 
-Run the following command in your Node-RED user directory - typically `~/.node-red`
+Run the following command in your Node-RED home directory - typically `~/.node-red`
 
         npm install node-red-contrib-lower-case
 ```
