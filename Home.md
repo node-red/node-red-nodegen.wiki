@@ -171,10 +171,10 @@ In this case, the --version option needs to be specified to update the version n
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --version 0.0.2
 
 #### Keywords
---keywords is a useful option for keywords of the module on flow library.
-On flow library website, visitors will search the module using the keywords.
+--keywords is a useful option for keywords of the module in the flow library.
+On the flow library website, visitors will search the module using the keywords.
 For example, if you want to use "petstore" as a keyword, you can specify the word using --keywords option.
-As the default, Node generator uses "node-red-nodegen" as a keyword.
+By default, Node generator uses "node-red-nodegen" as a keyword. 
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --keywords petstore
 
@@ -182,7 +182,7 @@ To add more than two keywords, you can also use comma-separated keywords.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --keywords petstore,petshop
 
-When "--keywords node-red" is specified before publishing the generated node, your node will be registered on flow library and you can install the node via Node-RED flow editor.
+When "--keywords node-red" is specified before publishing the generated node, your node will be registered on the flow library and you can install the node via Node-RED flow editor.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --keywords petstore,petshop,node-red
 
