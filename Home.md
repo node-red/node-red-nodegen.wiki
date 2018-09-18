@@ -103,19 +103,19 @@ Node-RED users typically import generated node to the palette of Node-RED flow e
 
     node-red
 
-After starting Node-RED, you can see the generated node on the palette of Node-RED flow editor.
-If you want to customize the generated ode, the following procedures and command line options will be helpful.
+After starting Node-RED, you can see the generated node on the palette of the Node-RED flow editor.
+If you want to customize the generated node, the following procedures and command line options will be helpful.
 
 #### Module name
-Node generator uses "node-red-contrib-" as default prefix of the module name.
-Therefore, module name is "node-red-contrib-swagger-petstore" when node name is "swagger-petstore".
-If you want to change the default module name, you can specify module name using --module or --prefix option.
+Node generator uses "node-red-contrib-" as the default prefix of the module name.
+Therefore, when the node name is "swagger-petstore", the module name becomes "node-red-contrib-swagger-petstore".
+If you want to change the default module name, you can specify the module name using --module or --prefix option.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --module node-red-node-swagger-petstore
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --prefix node-red-node
 
 #### Node name
-In the case of node generated from Swagger, "info.title" value in Swagger is used as generated node's name.
+In the case of the node generated from Swagger, "info.title" value in Swagger is used as the generated node's name.
 Node generator will replace uppercase characters and spaces with hyphens to convert appropriate name for npm module and Node-RED node.
 
 ##### Example of Swagger
