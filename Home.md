@@ -188,7 +188,7 @@ When "--keywords node-red" is specified before publishing the generated node, yo
 
 #### Category
 On the palette of Node-RED flow editor, the generated node is in the function category as the default.
-To change the category or use product name, you can use --category option.
+To change the category or use the product name, you can use --category option.
 For example, the generated node which the following command outputs will be in "analysis" category on Node-RED flow editor.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --category analysis
