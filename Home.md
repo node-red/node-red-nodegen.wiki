@@ -189,7 +189,7 @@ When "--keywords node-red" is specified before publishing the generated node, yo
 #### Category
 On the palette of Node-RED flow editor, the generated node is in the function category as the default.
 To change the category or use the product name, you can use --category option.
-For example, the generated node which the following command outputs will be in "analysis" category on Node-RED flow editor.
+For example, the generated node which the following command outputs will be in "analysis" category on the Node-RED flow editor.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --category analysis
 
@@ -201,11 +201,11 @@ Because the default icon file is in "icons/icon.png", you need to overwrite the 
 
     mv new-icon.png node-red-contrib-swagger-petstore/icons/icon.png
 
-As official documentation explains, the icon should have white on a transparent background.
+As the official documentation explains, the icon should have white on a transparent background.
 And icon size should also be 20 x 30.
 
 #### Node color
-In the default, Node generator uses default node color defined in the node templates. If you need to change it, you can use the --color option of the command line. The option value should be hexadecimal numbers ("RRGGBB" formats) which represent node color.
+In the default, Node generator uses default node color the defined in the node templates. If you need to change it, you can use the --color option of the command line. The option value should be the sequence of the hexadecimal numbers ("RRGGBB" formats) which represent node color.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --color FFFFFF
 
