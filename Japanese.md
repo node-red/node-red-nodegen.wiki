@@ -353,7 +353,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 デフォルトでは、ノードジェネレータは英語、日本語、中国語、ドイツ語のテンプレートファイルを出力します。
 ノードプロパティの多言語対応をしたい場合は、パラメータの言語メッセージをこれらのファイルに追加します。
 
-    vi node-red-contrib-swagger-petstore/locales/ja
+    vi node-red-contrib-swagger-petstore/locales/ja/node.json
 
 ```
 {
