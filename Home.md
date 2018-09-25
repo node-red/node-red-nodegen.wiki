@@ -362,7 +362,8 @@ When you want to support internationalization of node properties, you need to ad
 If your node does not support some languages, you can delete the language directory.
 (For example, delete "zh-CN" directory, if you do not want to support the Chinese language in the node)
 
-## How to create a node from function node After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
+## How to create a node from function node
+After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
 Because Node generator uses function node name as the generated node name, it is better to input node name before exporting the function node.
 Node-RED saves the js file to the directory, "<Home directory>/.node-red/lib/functions/".
 Therefore, you need to specify the directory and file path as the argument of the command line.
