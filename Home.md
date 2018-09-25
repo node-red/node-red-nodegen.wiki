@@ -209,8 +209,8 @@ In the default, Node generator uses default node color the defined in the node t
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --color FFFFFF
 
-#### Node's information in info tab
-Node generator automatically generates the node's information in the info tab using following values in Swagger.
+#### Node information in info tab
+Node generator automatically generates the node information in the info tab using following values in Swagger.
 
 - info.description : Node description
 - paths.[path].[http method].summary : Method description
@@ -258,14 +258,12 @@ If you want to modify node information in info tab, you can manually edit node's
         <h4>Add a new pet to the store</h4>           <- Modify the method description
         ...
         <h3>deleteUser</h3>
-        <h4>This can only be done by the logged in user.</h4>
-</script>
-```
+        <h4>This can only be done by the logged in user.</h4> </script> ```
 
 #### README
 To explain the details of the node, you need to write documentation in README.md file.
-The documentation will be used in the flow library website if you publish your node on flow library.
-Because the Node generator outputs the template of README.md, you just modify the file.
+The documentation will be used in the flow library website if you publish your node on the flow library.
+Because the Node generator outputs the template file of README.md, you just modify it.
 
     vi node-red-contrib-swagger-petstore/README.md
 
