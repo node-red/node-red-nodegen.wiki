@@ -258,7 +258,8 @@ If you want to modify node information in info tab, you can manually edit node's
         <h4>Add a new pet to the store</h4>           <- Modify the method description
         ...
         <h3>deleteUser</h3>
-        <h4>This can only be done by the logged in user.</h4> </script> ```
+        <h4>This can only be done by the logged in user.</h4> </script>
+```
 
 #### README
 To explain the details of the node, you need to write documentation in README.md file.
@@ -284,7 +285,7 @@ Run the following command in your Node-RED home directory, typically `~/.node-re
 ```
 
 #### Test cases
-Test cases are the most important to maintain the quality of generated node in production use.
+The set of test cases is the most important to maintain the quality of the generated node in production use.
 Node generator outputs the template file ("test/node_spec.js") of test cases into the generated directory.
 You need to modify the following three lines, (1),(2) and (3) in the test case file.
 If Swagger does not contain hostname in "info" section, you need to write hostname as (4) in each test case manually.
