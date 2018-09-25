@@ -287,9 +287,9 @@ Run the following command in your Node-RED home directory, typically `~/.node-re
 
 #### Test cases
 Test cases are the most important to maintain the quality of generated node in production use.
-Node generator outputs template file of test cases into the file, "test/node_spec.js" under the generated directory.
-You need to modify three lines, (1),(2) and (3) in the test case file.
-If Swagger does not contain hostname in "info" value, you need to write hostname as (4) in each test case manually.
+Node generator outputs the template file ("test/node_spec.js") of test cases into the generated directory.
+You need to modify the following three lines, (1),(2) and (3) in the test case file.
+If Swagger does not contain hostname in "info" section, you need to write hostname as (4) in each test case manually.
 
     vi node-red-contrib-swagger-petstore/test/node_spec.js
 
@@ -319,10 +319,9 @@ If Swagger does not contain hostname in "info" value, you need to write hostname
     });
 ```
 
-In this example, the generated node send data, "{ "id": 4513 }" to pet store REST API.
-And then, REST API returns same data, "{ "id": 4513 }".
-Therefore, input and output messages are the same.
-You can run the test cases using "npm test" command under the generated directory.
+In this example, the generated node sends data, "{ "id": 4513 }" to pet store REST API.
+And then, REST API returns the same data, "{ "id": 4513 }".
+You can run the test cases using the "npm test" command under the generated directory.
 
     cd node-red-contrib-swagger-petstore
     npm install
@@ -332,7 +331,7 @@ You can run the test cases using "npm test" command under the generated director
 As the default, Node generator outputs template files of English, Japanese, Chinese and German languages.
 When you want to support internationalization of node properties, you need to add language messages of parameters into the files.
 
-    vi node-red-contrib-swagger-petstore/locales/ja
+    vi node-red-contrib-swagger-petstore/locales/ja/node.json
 
 ```
 {
@@ -361,11 +360,10 @@ When you want to support internationalization of node properties, you need to ad
 ```
 
 If your node does not support some languages, you can delete the language directory.
-(For example, delete "zh-CN" directory, if you do not want to support the Chinese language)
+(For example, delete "zh-CN" directory, if you do not want to support the Chinese language in the node)
 
-## How to create a node from function node
-After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
-Because Node generator uses function node name as generated node's name, it is better to input node name before exporting the function node.
+## How to create a node from function node After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
+Because Node generator uses function node name as the generated node name, it is better to input node name before exporting the function node.
 Node-RED saves the js file to the directory, "<Home directory>/.node-red/lib/functions/".
 Therefore, you need to specify the directory and file path as the argument of the command line.
 
