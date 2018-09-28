@@ -461,7 +461,7 @@ In the default, Node generator uses default node color defined in the node templ
 
     node-red-nodegen ~/.node-red/lib/function/lower-case.js --color FFFFFF
 
-#### Node's information in info tab
+#### Node information in info tab
 Node generator outputs the template of node information into the node.html file.
 You need to modify the template along with your node.
 (Node developer will be able to use node description property to use node information in the future version of Node-RED and Node generator)
@@ -498,8 +498,8 @@ Details section will contain additional information about the generated node.
 
 #### README
 To explain the details of the node, you need to write documentation in README.md file.
-The documentation will be used in flow library website if you publish your node on flow library.
-Because Node generator outputs template of README.md, you just modify the file.
+The documentation will be used in the flow library website if you publish your node on npmjs.
+Because Node generator outputs the README.md template file, you just modify it.
 
     vi node-red-contrib-lower-case/README.md
 
@@ -514,13 +514,12 @@ Install
 
 Run the following command in your Node-RED home directory, typically `~/.node-red`
 
-        npm install node-red-contrib-lower-case
-```
+        npm install node-red-contrib-lower-case ```
 
 #### Test cases
-Test cases are the most important to maintain the quality of generated node in production use.
-Node generator outputs template file of test cases into the file, "test/node_spec.js" under the generated directory.
-You need to modify two lines, (1) and (2) in the test case file.
+The set of test cases is the most important to maintain the quality of the generated node in production use.
+Node generator outputs the template file of test cases into the file, "test/node_spec.js" under the generated directory.
+You need to modify the following two lines, (1) and (2) in the test case file.
 
     vi node-red-contrib-lower-case/test/node_spec.js
 
@@ -543,7 +542,7 @@ You need to modify two lines, (1) and (2) in the test case file.
 ```
 
 In this example, the generated node converts upper case characters to lower case characters.
-Therefore, the input message is "AbCd" and output message is "abcd".
+Therefore, the input message is "AbCd" and the output message is "abcd".
 You can run the test cases using "npm test" command under the generated directory.
 
     cd node-red-contrib-lower-case
