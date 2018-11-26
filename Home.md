@@ -107,11 +107,11 @@ Node-RED users typically import the generated node to the palette of Node-RED fl
 
 -> You can see the generated node on the palette of the Node-RED flow editor.
 
-(8) Drag and drop the generated node to the work space
+(8) Drag and drop the generated node to the workspace
 
 (9) Select a method on node property setting
 
-(When the Open API document does not contain host name or has authentication settings, the node property will have a property to set host name and authentication settings.)
+(When the Open API document does not contain a hostname or has authentication settings, the node property will have a property to set hostname and authentication settings.)
 
 (10) Create flow on the Node-RED flow editor
 
