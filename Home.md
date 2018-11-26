@@ -415,8 +415,8 @@ To make the configuration node enable, you need to delete `host`, `basePath` and
 }
 ```
 
-This configuration node will be suitable for REST API which has different URL on multi region cloud services.
-It will also be useful for edge computing use case to switch from the cloud endpoint to the local endpoint which has same functionality as cloud.
+This configuration node will be suitable for REST API which has different URL by data center region on the cloud services.
+It will also be useful for edge computing use cases to switch from the cloud service endpoint to the local endpoint which has the same functionality as the cloud service.
 
 ## How to create a node from function node
 After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
