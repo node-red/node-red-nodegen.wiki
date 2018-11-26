@@ -152,6 +152,9 @@ Node generator will replace uppercase characters and spaces with hyphens to conv
   },
   "host": "petstore.swagger.io",
   "basePath": "/v2",
+  "schemes": [
+    "https"
+  ],
   ...
 }
 ```
@@ -179,6 +182,9 @@ As the default, Node generator uses "info.version" value as the module version n
   },
   "host": "petstore.swagger.io",
   "basePath": "/v2",
+  "schemes": [
+    "https"
+  ],
   ...
 }
 ```
@@ -250,6 +256,9 @@ Node generator automatically generates the node information in the info tab usin
   },
   "host": "petstore.swagger.io",
   "basePath": "/v2",
+  "schemes": [
+    "https"
+  ],
   ...
   "paths": {
     "/pet": {
