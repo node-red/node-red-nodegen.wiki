@@ -425,7 +425,21 @@ Node-RED users typically import generated node to the palette of Node-RED flow e
 
     node-red
 
-After starting Node-RED, you can see the generated node on the palette of Node-RED flow editor.
+(8) Access the Node-RED flow editor (http://localhost:1880)
+
+-> You can see the generated node on the palette of the Node-RED flow editor.
+
+(9) Drag and drop the generated node to the workspace
+
+(10) Create flow on the Node-RED flow editor
+
+-> The flow which consists of inject node, the generated node and debug node are suitable for the first step.
+
+(11) Run the flow
+
+-> In this example, After clicking the button on the inject node, you can get the received data on debug tab.
+
+### Command line options
 If you want to customize the generated node, the following procedures and command line options will be helpful.
 
 #### Module name
