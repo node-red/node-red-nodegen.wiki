@@ -139,6 +139,9 @@ Swaggerから生成したノードの場合、Swaggerの "info.title"値が生�
   },
   "host": "petstore.swagger.io",
   "basePath": "/v2",
+  "schemes": [
+    "https"
+  ],
   ...
 }
 ```
@@ -166,6 +169,9 @@ Swaggerから生成したノードの場合、Swaggerの "info.title"値が生�
   },
   "host": "petstore.swagger.io",
   "basePath": "/v2",
+  "schemes": [
+    "https"
+  ],
   ...
 }
 ```
@@ -252,6 +258,9 @@ Node-REDフローエディタのパレットでは、生成したノードはデ
   },
   "host": "petstore.swagger.io",
   "basePath": "/v2",
+  "schemes": [
+    "https"
+  ],
   ...
   "paths": {
     "/pet": {
