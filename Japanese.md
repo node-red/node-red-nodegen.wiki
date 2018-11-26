@@ -411,6 +411,34 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 ノードが一部の言語をサポートしない場合は、言語ディレクトリを削除します。
 （例えば、中国語をサポートしたくない場合は、「zh-CN」ディレクトリごと削除してください）
 
+### エンドポイントを指定するための設定ノード
+設定ノードを使用することで、生成されたノードがアクセスするREST APIのエンドポイントをフローの作成中に変更できるようになります。
+設定ノードを有効にするには、ノードを生成する前にOpen APIドキュメントから`host`、`basePath`、`schemes`の各プロパティを削除する必要があります。
+
+##### Open APIドキュメントの例
+```
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "This is a sample server Petstore server.",
+    "version": "1.0.0",
+    "title": "Swagger Petstore",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+  "host": "petstore.swagger.io",  <- この行を削除
+  "basePath": "/v2",              <- この行を削除
+  "schemes": [                    <- この行を削除
+    "https"                       <- この行を削除
+  ],                              <- この行を削除
+  ...
+}
+```
+
+この設定ノードは、クラウドのエンドポイントから、クラウドと同じ機能を持つローカルのエンドポイントへ切り替えることができるため、エッジコンピューティングのユースケースで役立ちます。
+
 <a name="how-to-create-a-node-from-function-node"></a>
 ## functionノードからノードを生成する方法
 functionノードにJavaScriptコードを記述した後、functionノードの "ライブラリへ保存..."メニューを使用して、JavaScriptコードをjsファイルとして書き出します。
