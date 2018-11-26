@@ -115,8 +115,8 @@ Node-RED users typically import the generated node to the palette of Node-RED fl
 
 (10) Create flow on the Node-RED flow editor
 
--> The flow which contains inject node, the generated node and debug node are suitable for the first step.
-(If the generated node uses POST method, you need to set JSON data to msg.payload)
+-> The flow which consists of inject node, the generated node and debug node are suitable for the first step.
+(If the generated node uses POST method, you need to set JSON data to msg.payload of the inject node)
 
 (11) Run the flow
 
