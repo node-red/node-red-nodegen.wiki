@@ -389,6 +389,34 @@ When you want to support internationalization of node properties, you need to ad
 If your node does not support some languages, you can delete the language directory.
 (For example, delete "zh-CN" directory, if you do not want to support the Chinese language in the node)
 
+### Configuration node to specify the endpoint
+While creating flow, you can use configuration node to change the endpoint of REST API which the generated node access.
+To make the configuration node enable, you need to delete `host`, `basePath` and `schemes` properties from the Open API document before generating node.
+
+##### Example of Open API document
+```
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "This is a sample server Petstore server.",
+    "version": "1.0.0",
+    "title": "Swagger Petstore",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+  "host": "petstore.swagger.io",  <- Delete this line
+  "basePath": "/v2",              <- Delete this line
+  "schemes": [                    <- Delete this line
+    "https"                       <- Delete this line
+  ],                              <- Delete this line
+  ...
+}
+```
+
+This configuration node will be useful for edge computing use case to switch from the cloud endpoint to the local endpoint which has same functionality as cloud.
+
 ## How to create a node from function node
 After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
 Because Node generator uses function node name as the generated node name, it is better to input node name before exporting the function node.
