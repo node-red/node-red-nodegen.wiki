@@ -643,11 +643,11 @@ Therefore, you need to modify node.js file and package.json file before you shar
 
 The following example is the procedure to generate the node from the function node which uses moment module.
 
-(1) Add external module into settings.js file
+(1) Add external module into settings.js file (around line number 214)
 
     vi ~/.node-red/settings.js
 
-
+```
     ...
     functionGlobalContext: {
         // os:require('os'),
@@ -656,6 +656,7 @@ The following example is the procedure to generate the node from the function no
         moment: require('moment')    <- Add definition of external module
     },
     ...
+```
 
 (2) Install the external module
 
@@ -684,26 +685,30 @@ The following example is the procedure to generate the node from the function no
 
     vi node-red-contrib-format-date/node.js
 
-    205         }
-    206
-    207         sandbox.global.set("moment", require('moment'));  <- Add definition before vm.createContext()
-    208
-    209         var context = vm.createContext(sandbox);
-    210         try {
-    211             this.script = vm.createScript(functionText, {
+```
+205         }
+206
+207         sandbox.global.set("moment", require('moment'));  <- Add definition before vm.createContext()
+208
+209         var context = vm.createContext(sandbox);
+210         try {
+211             this.script = vm.createScript(functionText, {
+```
 
 (8) Add dependency into package.json file (around line number 17)
 
     vi node-red-contrib-format-date/package.json
 
-    14   "keywords": [
-    15     "node-red-nodegen"
-    16   ],
-    17   "dependencies": {     <- Add dependency
-    18     "moment": "2.23.0"  <- Add dependency
-    19   },                    <- Add dependency
-    20   "devDependencies": {
-    21     "node-red": "0.18.7",
+```
+14   "keywords": [
+15     "node-red-nodegen"
+16   ],
+17   "dependencies": {     <- Add dependency
+18     "moment": "2.23.0"  <- Add dependency
+19   },                    <- Add dependency
+20   "devDependencies": {
+21     "node-red": "0.18.7",
+```
 
 (9) Prepare symbolic link
 
