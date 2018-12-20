@@ -600,7 +600,8 @@ Install
 
 Run the following command in your Node-RED home directory, typically `~/.node-red`
 
-        npm install node-red-contrib-lower-case ```
+        npm install node-red-contrib-lower-case
+```
 
 #### Test cases
 The set of test cases is the most important to maintain the quality of the generated node in production use.
@@ -634,3 +635,87 @@ You can run the test cases using "npm test" command under the generated director
     cd node-red-contrib-lower-case
     npm install
     npm test
+
+### Using external module
+When loading external module to a function node, Node-RED users generally add the module into `functionGlobalContext` section in settings.js file.
+Current Node generator does not support exporting this setting to the generated node.
+Therefore, you need to modify node.js file and package.json file before you share the generated node with other Node-RED environments.
+
+The following example is the procedure to generate the node from the function node which uses moment module.
+
+(1) Add external module into settings.js file
+
+    vi ~/.node-red/settings.js
+
+
+    ...
+    functionGlobalContext: {
+        // os:require('os'),
+        // jfive:require("johnny-five"),
+        // j5board:require("johnny-five").Board({repl:false})
+        moment: require('moment')    <- Add definition of external module
+    },
+    ...
+
+(2) Install the external module
+
+    cd ~/.node-red/
+    npm install moment
+    cd
+
+(3) Start Node-RED
+
+    node-red
+
+(4) Write JavaScript code which uses the external module to the function node
+
+| Item | Value in function property UI |
+|---|---|
+| Name | Format date |
+| Function | var moment = global.get('moment');<br>msg.payload = moment().format('MMMM Do YYYY, h:mm:ss a');<br>return msg; |
+
+(5) Save function node as a js file from "Save to Library..." menu
+
+(6) Generate node
+
+    node-red-nodegen ~/.node-red/lib/functions/Format-date.js
+
+(7) Add definition into js file (around line number 206)
+
+    vi node-red-contrib-format-date/node.js
+
+    205         }
+    206
+    207         sandbox.global.set("moment", require('moment'));  <- Add definition before vm.createContext()
+    208
+    209         var context = vm.createContext(sandbox);
+    210         try {
+    211             this.script = vm.createScript(functionText, {
+
+(8) Add dependency into package.json file (around line number 17)
+
+    vi node-red-contrib-format-date/package.json
+
+    14   "keywords": [
+    15     "node-red-nodegen"
+    16   ],
+    17   "dependencies": {     <- Add dependency
+    18     "moment": "2.23.0"  <- Add dependency
+    19   },                    <- Add dependency
+    20   "devDependencies": {
+    21     "node-red": "0.18.7",
+
+(9) Prepare symbolic link
+
+    sudo npm link
+
+(10) Create symbolic link
+
+    cd ~/.node-red/
+    npm link node-red-contrib-format-date
+
+(11) Restart Node-RED
+
+    node-red
+
+   -> You can use format-date node on your Node-RED flow editor.
