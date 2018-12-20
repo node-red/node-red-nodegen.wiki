@@ -730,13 +730,11 @@ functionノードに外部モジュールをロードする場合、Node-REDユ�
     vi node-red-contrib-format-date/node.js
 
 ```
-205         }
-206
-207         sandbox.global.set("moment", require('moment'));  <- vm.createContext()の前に定義を追加
-208
-209         var context = vm.createContext(sandbox);
-210         try {
-211             this.script = vm.createScript(functionText, {
+        }
+        sandbox.global.set("moment", require('moment'));  <- vm.createContext()の前に定義を追加
+        var context = vm.createContext(sandbox);
+        try {
+            this.script = vm.createScript(functionText, {
 ```
 
 (8) package.jsonファイルに依存関係を追加（行番号17付近）
@@ -744,14 +742,14 @@ functionノードに外部モジュールをロードする場合、Node-REDユ�
     vi node-red-contrib-format-date/package.json
 
 ```
-14   "keywords": [
-15     "node-red-nodegen"
-16   ],
-17   "dependencies": {     <- 依存関係を追加
-18     "moment": "2.23.0"  <- 依存関係を追加
-19   },                    <- 依存関係を追加
-20   "devDependencies": {
-21     "node-red": "0.18.7",
+  "keywords": [
+    "node-red-nodegen"
+  ],
+  "dependencies": {     <- 依存関係を追加
+    "moment": "2.23.0"  <- 依存関係を追加
+  },                    <- 依存関係を追加
+  "devDependencies": {
+    "node-red": "0.18.7",
 ```
 
 (9) シンボリックリンクを準備
