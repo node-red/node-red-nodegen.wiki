@@ -468,7 +468,7 @@ Node-REDは、jsファイルを"<Home directory>/.node-red/lib/functions/"ディ
 
 (2) node-red-nodegenコマンドを使用してノードを生成
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js
 
 Node-REDユーザは通常、以下の手順で生成したノードをNode-REDフローエディタのパレットにインポートします。
 
@@ -514,14 +514,14 @@ Node-REDユーザは通常、以下の手順で生成したノードをNode-RED�
 したがって、ノード名が "lower-case"の場合、モジュール名は "node-red-contrib-lower-case"になります。
 デフォルトのモジュール名を変更したい場合は、--module又は--prefixオプションを使用してモジュール名を指定できます。
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --module node-red-node-lower-case
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --prefix node-red-node
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --module node-red-node-lower-case
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --prefix node-red-node
 
 #### ノード名
 functionノードの場合、functionノード内のノード名を、生成されるノードのノード名として使用します。
 もしデフォルトのノード名を変更したい場合は、--nameオプションを使用してノード名を設定します。
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --name new-node-name
 
 #### バージョン
 デフォルトでは、モジュールのバージョン番号は常に"0.0.1"です。
@@ -529,7 +529,7 @@ functionノードの場合、functionノード内のノード名を、生成さ�
 特に、"npm publish"コマンドを使用して、以前公開したモジュールと同じバージョン番号を持つモジュールを公開すると、競合エラーが発生します。
 この場合、モジュールのバージョン番号を更新するには、--versionオプションを指定します。
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --version 0.0.2
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --version 0.0.2
 
 #### キーワード
 --keywordsは、フローライブラリ上のモジュールのキーワードを指定できる便利なオプションです。
@@ -537,22 +537,22 @@ functionノードの場合、functionノード内のノード名を、生成さ�
 例えば、キーワードとして"lower-case"を使用する場合は、--keywordsオプションを使用してこの単語を指定できます。
 デフォルトでは、ノードジェネレータは"node-red-nodegen"をキーワードとして使用します。
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case  
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --keywords lower-case  
 
 2つ以上のキーワードを追加するには、コンマ区切りのキーワードを使用することもできます。
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --keywords lower-case,function
 
 生成したノードを公開する前に "--keywords node-red"を指定すると、ノードはフローライブラリに登録でき、Node-REDフローエディタでノードをインストールできます。
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function,node-red
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --keywords lower-case,function,node-red
 
 #### カテゴリ
 Node-REDフローエディタのパレットでは、生成したノードはデフォルトとして機能カテゴリに入ります。
 カテゴリを変更したり、カテゴリ名に製品名を使用したりしたい場合は、--categoryオプションを用います。
 例えば、次のコマンドが出力するノードは、Node-REDフローエディタの「分析」カテゴリに入ります。
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --category analysis
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --category analysis
 
 #### ノードアイコン
 現在、ノードジェネレータは、生成したノードのアイコンファイルを指定するための--iconオプションをサポートしていません。
