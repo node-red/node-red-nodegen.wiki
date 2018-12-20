@@ -684,13 +684,11 @@ The following example is the procedure to generate the node from the function no
     vi node-red-contrib-format-date/node.js
 
 ```
-205         }
-206
-207         sandbox.global.set("moment", require('moment'));  <- Add definition before vm.createContext()
-208
-209         var context = vm.createContext(sandbox);
-210         try {
-211             this.script = vm.createScript(functionText, {
+        }
+        sandbox.global.set("moment", require('moment'));  <- Add definition before vm.createContext()
+        var context = vm.createContext(sandbox);
+        try {
+            this.script = vm.createScript(functionText, {
 ```
 
 (8) Add dependency into package.json file (around line number 17)
@@ -698,14 +696,14 @@ The following example is the procedure to generate the node from the function no
     vi node-red-contrib-format-date/package.json
 
 ```
-14   "keywords": [
-15     "node-red-nodegen"
-16   ],
-17   "dependencies": {     <- Add dependency
-18     "moment": "2.23.0"  <- Add dependency
-19   },                    <- Add dependency
-20   "devDependencies": {
-21     "node-red": "0.18.7",
+  "keywords": [
+    "node-red-nodegen"
+  ],
+  "dependencies": {     <- Add dependency
+    "moment": "2.23.0"  <- Add dependency
+  },                    <- Add dependency
+  "devDependencies": {
+    "node-red": "0.18.7",
 ```
 
 (9) Prepare symbolic link
