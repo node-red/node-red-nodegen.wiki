@@ -653,7 +653,7 @@ The following example is the procedure to generate the node from the function no
         // os:require('os'),
         // jfive:require("johnny-five"),
         // j5board:require("johnny-five").Board({repl:false})
-        moment: require('moment')    <- Add definition of external module
+        moment: require('moment')    <- Add definition of the external module
     },
     ...
 ```
