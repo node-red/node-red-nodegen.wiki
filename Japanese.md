@@ -694,14 +694,12 @@ functionノードに外部モジュールをロードする場合、Node-REDユ�
     vi ~/.node-red/settings.js
 
 ```
-    ...
     functionGlobalContext: {
         // os:require('os'),
         // jfive:require("johnny-five"),
         // j5board:require("johnny-five").Board({repl:false})
         moment: require('moment')    <- 外部モジュールの定義を追加
     },
-    ...
 ```
 
 (2) 外部モジュールをインストール
