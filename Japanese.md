@@ -682,7 +682,7 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
     npm install
     npm test
 
-### 外部モジュールの使用
+### 外部モジュールの利用
 functionノードに外部モジュールをロードする場合、Node-REDユーザーは通常、モジュールをsettings.jsファイルの `functionGlobalContext`セクションに追加します。
 現在のノードジェネレータは、この設定を生成されたノードにエクスポートする機能をサポートしていません。
 したがって、生成されたノードを他のノード-RED環境と共有する前に、node.jsファイルとpackage.jsonファイルを変更する必要があります。
@@ -732,7 +732,7 @@ functionノードに外部モジュールをロードする場合、Node-REDユ�
 ```
 205         }
 206
-207         sandbox.global.set("moment", require('moment'));  <- Add definition before vm.createContext()
+207         sandbox.global.set("moment", require('moment'));  <- vm.createContext()の前に定義を追加
 208
 209         var context = vm.createContext(sandbox);
 210         try {
