@@ -681,3 +681,92 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
     cd node-red-contrib-lower-case
     npm install
     npm test
+
+### 外部モジュールの使用
+functionノードに外部モジュールをロードする場合、Node-REDユーザーは通常、モジュールをsettings.jsファイルの `functionGlobalContext`セクションに追加します。
+現在のノードジェネレータは、この設定を生成されたノードにエクスポートする機能をサポートしていません。
+したがって、生成されたノードを他のノード-RED環境と共有する前に、node.jsファイルとpackage.jsonファイルを変更する必要があります。
+
+次の例は、momentモジュールを使用するfunctionノードからノードを生成する手順です。
+
+(1) 外部モジュールをsettings.jsファイルに追加（行番号214付近）
+
+    vi ~/.node-red/settings.js
+
+```
+    ...
+    functionGlobalContext: {
+        // os:require('os'),
+        // jfive:require("johnny-five"),
+        // j5board:require("johnny-five").Board({repl:false})
+        moment: require('moment')    <- 外部モジュールの定義を追加
+    },
+    ...
+```
+
+(2) 外部モジュールをインストール
+
+    cd ~/.node-red/
+    npm install moment
+    cd
+
+(3) Node-REDを起動
+
+    node-red
+
+(4) 外部モジュールを使用するJavaScriptコードをfunctionノードに記述
+
+| 項目 | functionノードのプロパティ値 |
+|---|---|
+| 名前 | Format date |
+| コード | var moment = global.get('moment');<br>msg.payload = moment().format('MMMM Do YYYY, h:mm:ss a');<br>return msg; |
+
+(5) "ライブラリへ保存"メニューからjsファイルとしてfunctionノードを保存
+
+(6) ノードを生成
+
+    node-red-nodegen ~/.node-red/lib/functions/Format-date.js
+
+(7) jsファイルに定義を追加（行番号206付近）
+
+    vi node-red-contrib-format-date/node.js
+
+```
+205         }
+206
+207         sandbox.global.set("moment", require('moment'));  <- Add definition before vm.createContext()
+208
+209         var context = vm.createContext(sandbox);
+210         try {
+211             this.script = vm.createScript(functionText, {
+```
+
+(8) package.jsonファイルに依存関係を追加（行番号17付近）
+
+    vi node-red-contrib-format-date/package.json
+
+```
+14   "keywords": [
+15     "node-red-nodegen"
+16   ],
+17   "dependencies": {     <- 依存関係を追加
+18     "moment": "2.23.0"  <- 依存関係を追加
+19   },                    <- 依存関係を追加
+20   "devDependencies": {
+21     "node-red": "0.18.7",
+```
+
+(9) シンボリックリンクを準備
+
+    sudo npm link
+
+(10) シンボリックリンクを作成
+
+    cd ~/.node-red/
+    npm link node-red-contrib-format-date
+
+(11) Node-REDを再起動
+
+    node-red
+
+   -> Node-REDフローエディタ上でformat-dateノードを使用できます。
