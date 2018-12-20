@@ -418,6 +418,21 @@ To make the configuration node enable, you need to delete `host`, `basePath` and
 This configuration node will be suitable for REST API which has different URL by data center region on the cloud services.
 It will also be useful for edge computing use cases to switch from the cloud service endpoint to the local endpoint which has the same functionality as the cloud service.
 
+### Open API Specification 3.0
+If you want to use Open API Specification 3.0 to generate a node, you need to convert data format from 3.0 to 2.0 using [api-spec-converter](https://www.npmjs.com/package/api-spec-converter) command.
+
+(1) Install api-spec-converter command
+
+    npm install -g api-spec-converter
+
+(2) Convert data format
+
+     api-spec-converter -f openapi_3 -t swagger_2 https://raw.githubusercontent.com/OAI/OpenAPI-Specification/master/examples/v3.0/petstore.yaml > swagger.json
+
+(3) Generate node
+
+    node-red-nodegen swagger.json
+
 ## How to create a node from function node
 After writing JavaScript code in function node, you can export the JavaScript code as js file using "Save to Library..." menu in function node.
 Because Node generator uses function node name as the generated node name, it is better to input node name before exporting the function node.
