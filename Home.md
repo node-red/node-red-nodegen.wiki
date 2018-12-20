@@ -636,7 +636,7 @@ You can run the test cases using "npm test" command under the generated director
     npm install
     npm test
 
-### Using external module
+### Using external modules
 When loading external module to a function node, Node-RED users generally add the module into `functionGlobalContext` section in settings.js file.
 Current Node generator does not support exporting this setting to the generated node.
 Therefore, you need to modify node.js file and package.json file before you share the generated node with other Node-RED environments.
