@@ -427,7 +427,7 @@ If you want to use Open API Specification 3.0 to generate a node, you need to co
 
 (2) Convert data format
 
-     api-spec-converter -f openapi_3 -t swagger_2 https://raw.githubusercontent.com/OAI/OpenAPI-Specification/master/examples/v3.0/petstore.yaml > swagger.json
+     api-spec-converter -f openapi_3 -t swagger_2 https://raw.githubusercontent.com/OAI/OpenAPI-Specification/master/examples/v3.0/uspto.yaml > swagger.json
 
 (3) Generate node
 
