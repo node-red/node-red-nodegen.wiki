@@ -719,7 +719,7 @@ functionノードに外部モジュールをロードする場合、Node-REDユ�
 | 名前 | Format date |
 | コード | var moment = global.get('moment');<br>msg.payload = moment().format('MMMM Do YYYY, h:mm:ss a');<br>return msg; |
 
-(5) "ライブラリへ保存"メニューからjsファイルとしてfunctionノードを保存
+(5) functionノードプロパティUIの"ライブラリへ保存"メニューからjsファイルとしてfunctionノードを保存
 
 (6) ノードを生成
 
