@@ -449,7 +449,7 @@ Open API Specification 3.0を使用してノードを生成する場合は、[ap
 
 (2) データ形式を変換
 
-     api-spec-converter -f openapi_3 -t swagger_2 https://raw.githubusercontent.com/OAI/OpenAPI-Specification/master/examples/v3.0/petstore.yaml > swagger.json
+     api-spec-converter -f openapi_3 -t swagger_2 https://raw.githubusercontent.com/OAI/OpenAPI-Specification/master/examples/v3.0/uspto.yaml > swagger.json
 
 (3) ノードを生成
 
