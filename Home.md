@@ -648,14 +648,12 @@ The following example is the procedure to generate the node from the function no
     vi ~/.node-red/settings.js
 
 ```
-    ...
     functionGlobalContext: {
         // os:require('os'),
         // jfive:require("johnny-five"),
         // j5board:require("johnny-five").Board({repl:false})
         moment: require('moment')    <- Add definition of the external module
     },
-    ...
 ```
 
 (2) Install the external module
