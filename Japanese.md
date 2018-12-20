@@ -440,6 +440,21 @@ Run the following command in your Node-RED user directory - typically `~/.node-r
 この設定ノードは、クラウドサービス上のデータセンターのリージョン毎に異なるURLを持つREST APIに適しています。
 その他、クラウドサービスのエンドポイントから、クラウドサービスと同じ機能を持つローカルのエンドポイントへ切り替えることができるため、エッジコンピューティングのユースケースでも役立ちます。
 
+### Open API Specification 3.0
+Open API Specification 3.0を使用してノードを生成する場合は、[api-spec-converter](https://www.npmjs.com/package/api-spec-converter)コマンドを使用してデータ形式を3.0から2.0に変換する必要があります。
+
+(1) api-spec-converterコマンドをインストール
+
+    npm install -g api-spec-converter
+
+(2) データ形式を変換
+
+     api-spec-converter -f openapi_3 -t swagger_2 https://raw.githubusercontent.com/OAI/OpenAPI-Specification/master/examples/v3.0/petstore.yaml > swagger.json
+
+(3) ノードを生成
+
+    node-red-nodegen swagger.json
+
 <a name="how-to-create-a-node-from-function-node"></a>
 ## functionノードからノードを生成する方法
 functionノードにJavaScriptコードを記述した後、functionノードの "ライブラリへ保存..."メニューを使用して、JavaScriptコードをjsファイルとして書き出します。
