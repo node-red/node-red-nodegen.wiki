@@ -445,7 +445,7 @@ Therefore, you need to specify the directory and file path as the argument of th
 
 (2) Generate node using node-red-nodegen command
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js
 
 Node-RED users typically import generated node to the palette of Node-RED flow editor using the following procedures.
 
@@ -491,14 +491,14 @@ Node generator uses "node-red-contrib-" as default prefix of the module name.
 Therefore, module name is "node-red-contrib-lower-case" when node name is "lower-case".
 If you want to change the default module name, you can specify module name using --module or --prefix option.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --module node-red-node-lower-case
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --prefix node-red-node
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --module node-red-node-lower-case
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --prefix node-red-node
 
 #### Node name
 In the case of function node, node name in function node is used as generated node's name.
 If you want to change the default name, you can set node name using --name option.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --name new-node-name
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --name new-node-name
 
 #### Version
 As the default, the version number of the module is always "0.0.1".
@@ -506,7 +506,7 @@ When you update the version number of the module, you need to specify --version 
 Especially, conflict error will occur when you publish the module which has the same version number as the previously published module using "npm publish" command.
 In this case, the --version option needs to be specified to update the version number of the module.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --version 0.0.2
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --version 0.0.2
 
 #### Keywords
 --keywords is a useful option for keywords of the module on flow library.
@@ -514,22 +514,22 @@ On flow library website, visitors will search the module using the keywords.
 For example, if you want to use "lower-case" as a keyword, you can specify the word using --keywords option.
 As the default, Node generator uses "node-red-nodegen" as a keyword.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case  
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --keywords lower-case  
 
 To add more than two keywords, you can also use comma-separated keywords.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --keywords lower-case,function
 
 When "--keywords node-red" is specified before publishing the generated node, your node will be registered on flow library and you can install the node via Node-RED flow editor.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --keywords lower-case,function,node-red
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --keywords lower-case,function,node-red
 
 #### Category
 On the palette of Node-RED flow editor, the generated node is in the function category as the default.
 To change the category or use product name, you can use --category option.
 For example, the generated node which the following command outputs will be in "analysis" category on Node-RED flow editor.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --category analysis
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --category analysis
 
 #### Node icon
 Currently, Node generator does not support --icon option to specify icon file for the generated node.
@@ -545,7 +545,7 @@ And icon size should also be 20 x 30.
 #### Node color
 In the default, Node generator uses default node color defined in the node templates. If you need to change it, you can use the --color option of the command line. The option value should be hexadecimal numbers ("RRGGBB" formats) which represent node color.
 
-    node-red-nodegen ~/.node-red/lib/function/lower-case.js --color FFFFFF
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --color FFFFFF
 
 #### Node information in info tab
 Node generator outputs the template of node information into the node.html file.
