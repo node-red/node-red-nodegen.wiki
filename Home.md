@@ -673,7 +673,7 @@ The following example is the procedure to generate the node from the function no
 | Name | Format date |
 | Function | var moment = global.get('moment');<br>msg.payload = moment().format('MMMM Do YYYY, h:mm:ss a');<br>return msg; |
 
-(5) Save function node as a js file from "Save to Library..." menu
+(5) Save function node as a js file from "Save to Library..." menu on function node property UI
 
 (6) Generate node
 
