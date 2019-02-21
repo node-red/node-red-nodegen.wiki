@@ -40,7 +40,7 @@ Web of Things (WoT)は、IoTデバイスを接続するための標準仕様で�
 
 <a name="how-to-use-node-generator"></a>
 ## ノードジェネレータの使い方
-ノードジェネレータをローカル環境にインストールするには、コマンドプロンプト(Windows)又はﾀｰﾐﾅﾙ(macOS/Linux)で次の「npm install」コマンドを入力します。 
+ノードジェネレータをローカル環境にインストールするには、コマンドプロンプト(Windows)又はターミナル(macOS/Linux)で次の「npm install」コマンドを入力します。 
 コマンド実行にはroot権限が必要なため、macOS又はLinux環境では "npm install"コマンドの前に "sudo"が必要です。
 
     npm install -g node-red-nodegen
