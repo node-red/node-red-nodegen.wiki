@@ -720,3 +720,7 @@ The following example is the procedure to generate the node from the function no
     node-red
 
    -> You can use format-date node on your Node-RED flow editor.
+
+# Known Issues
+- In the Node generator command, you cannot use --tgz option and --icon option simultaneously because it has an asynchronous problem.
+- The value `info.title` in the swagger file has to start with an alphabet character (not a number) because it will be used in the variable name in the generated code.
