@@ -723,4 +723,4 @@ The following example is the procedure to generate the node from the function no
 
 ## Known Issues
 - In the Node generator command, you cannot use --tgz option and --icon option simultaneously because it has an asynchronous problem.
-- The value `info.title` in the swagger file has to start with an alphabet character (not a number) because it will be used in the variable name in the generated code.
+- The value of `info.title` in the Open API document has to start with an alphabet (not a number) because it will be used in the variable name in the generated code.
