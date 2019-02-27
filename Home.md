@@ -219,23 +219,20 @@ For example, the generated node which the following command outputs will be in "
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --category analysis
 
 #### Node icon
-Currently, Node generator does not support --icon option to specify icon file for the generated node.
-Therefore, you need to change the icon file manually.
-(--icon option will be supported in the future version of Node generator)
-Because the default icon file is in "icons/icon.png", you need to overwrite the icon file.
+Node generator command supports --icon option to specify icon file for the generated node.
+You can use PNG file path or [file name of stock icons](https://nodered.org/docs/creating-nodes/appearance) for the option.
 
-    mv new-icon.png node-red-contrib-swagger-petstore/icons/icon.png
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json --icon <PNG file or stock icon>
 
 As the official documentation explains, the icon should have white on a transparent background.
-And icon size should also be 40 x 60.
 
 #### Node color
-In the default, Node generator uses default node color the defined in the node templates. If you need to change it, you can use the --color option of the command line. The option value should be the sequence of the hexadecimal numbers ("RRGGBB" formats) which represents node color.
+In the default, Node generator uses default node color defined in the node templates. If you need to change it, you can use the --color option of the command line. The option value should be the sequence of the hexadecimal numbers ("RRGGBB" formats) which represents node color.
 
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --color FFFFFF
 
 #### Node information in info tab
-Node generator automatically generates the node information in the info tab using following values in Open API document.
+Node generator automatically generates the node information in the info tab using the following values in Open API document.
 
 - info.description : Node description
 - paths.[path].[http method].summary : Method description
