@@ -230,24 +230,9 @@ Node-REDフローエディタのパレットでは、生成したノードはデ
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --icon <PNGファイル、またはストックアイコン>
 
 #### ノードの色
-現在のバージョンのノードジェネレータは、生成したノードの色を指定する--colorオプションもサポートしていません。
-そのため、生成したノードの色設定を手動で変更します。
-（将来のバージョンのノードジェネレータは、--colorオプションプションをサポートする予定です）
+ノードジェネレータはデフォルトでノードテンプレートで定義されたノードの色を使用します。変更する必要がある場合は、コマンドラインの--colorオプションを使用できます。オプションには、ノードの色を表す16進数("RRGGBB"形式)の文字列を指定できます。
 
-    vi node-red-contrib-swagger-petstore/node.html
-
-```html:
-<script type="text/javascript">
-    RED.nodes.registerType('swagger-petstore', {
-        category: 'function',
-        color: '#89bf04',    <- ノードの色を変更する場合は、この値を変更
-        defaults: {
-            method: { value: "" },
-            ...
-```
-
-"RED.nodes.registerType()"は、"color:"#C0DEED""という色の設定を持っています。
-ノードの色を変更するには、 この"#C0DEED"をノードの色を他の16進数の文字列に置き換えます。
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json --color FFFFFF
 
 #### 情報タブ内のノードの情報
 ノードジェネレータは、Open APIドキュメントの次の値を使用して、情報タブにノードの情報を自動的に生成します。
@@ -550,43 +535,15 @@ Node-REDフローエディタのパレットでは、生成したノードはデ
     node-red-nodegen ~/.node-red/lib/functions/lower-case.js --category analysis
 
 #### ノードアイコン
-現在、ノードジェネレータは、生成したノードのアイコンファイルを指定するための--iconオプションをサポートしていません。
-したがって、アイコンファイルを手動で変更します。 
-（将来のバージョンのノードジェネレータは、--iconオプションをサポートする予定です）
-デフォルトのアイコンファイルは "icons/icon.png"にあるため、このアイコンファイルを上書きします。
+ノードジェネレータのコマンドは、生成されるノードのアイコンファイルを指定するための--iconオプションをサポートしています。
+オプションにはPNGファイルパス、または[ストックアイコンのファイル名](https://nodered.org/docs/creating-nodes/appearance)を使用できます。アイコンは透明な背景上に白色で表示したPNGファイルである必要があります。
 
-    mv new-icon.png node-red-contrib-lower-case/icons/icon.png
-
-公式ドキュメントの通り、アイコンは透明な背景上に白色で表示したPNG又はGIFファイルです。
-アイコンのサイズも20 x 30でなければなりません。
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --icon <PNGファイル、またはストックアイコン>
 
 #### ノードの色
-現在のバージョンのノードジェネレータは、生成したノードの色を指定する--colorオプションもサポートしていません。
-そのため、生成したノードの色設定を手動で変更します。
-（将来のバージョンのノードジェネレータは、--colorオプションプションをサポートする予定です）
+ノードジェネレータはデフォルトでノードテンプレートで定義されたノードの色を使用します。変更する必要がある場合は、コマンドラインの--colorオプションを使用できます。オプションには、ノードの色を表す16進数("RRGGBB"形式)の文字列を指定できます。
 
-    vi node-red-contrib-lower-case/node.html
-
-```html:
-<script type="text/javascript">
-    RED.nodes.registerType('lower-case',{
-        color:"#C0DEED",
-        category: 'function',
-        defaults: {
-            name: {value:""},
-        },
-        inputs:1,
-        outputs: 1,
-        icon: "icon.png",
-        label: function() {
-            return this.name || 'lower-case';
-        }
-    });
-</script>
-```
-
-"RED.nodes.registerType()"は、"color:"#C0DEED""という色の設定を持っています。
-ノードの色を変更するには、 この"#C0DEED"をノードの色を他の16進数の文字列に置き換えます。
+    node-red-nodegen ~/.node-red/lib/functions/lower-case.js --color FFFFFF
 
 #### 情報タブ内のノードの情報
 ノードジェネレータはノード情報のテンプレートをnode.htmlファイルに出力します。
