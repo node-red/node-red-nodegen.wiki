@@ -224,15 +224,10 @@ Node-REDフローエディタのパレットでは、生成したノードはデ
     node-red-nodegen http://petstore.swagger.io/v2/swagger.json --category analysis
 
 #### ノードアイコン
-現在、ノードジェネレータは、生成したノードのアイコンファイルを指定するための--iconオプションをサポートしていません。
-したがって、アイコンファイルを手動で変更します。 
-（将来のバージョンのノードジェネレータは、--iconオプションをサポートする予定です）
-デフォルトのアイコンファイルは "icons/icon.png"にあるため、このアイコンファイルを上書きします。
+ノードジェネレータのコマンドは、生成されるノードのアイコンファイルを指定するための--iconオプションをサポートしています。
+オプションにはPNGファイルパス、または[ストックアイコンのファイル名](https://nodered.org/docs/creating-nodes/appearance)を使用できます。アイコンは透明な背景上に白色で表示したPNGファイルである必要があります。
 
-    mv new-icon.png node-red-contrib-swagger-petstore/icons/icon.png
-
-公式ドキュメントの通り、アイコンは透明な背景上に白色で表示したPNG又はGIFファイルです。
-アイコンのサイズも20 x 30でなければなりません。
+    node-red-nodegen http://petstore.swagger.io/v2/swagger.json --icon <PNGファイル、またはストックアイコン>
 
 #### ノードの色
 現在のバージョンのノードジェネレータは、生成したノードの色を指定する--colorオプションもサポートしていません。
