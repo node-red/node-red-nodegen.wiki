@@ -79,7 +79,7 @@ Node-REDユーザは、自動生成したノードをローカルNode-RED環境�
        |-de-DE
           |-node.json <- ドイツ語のメッセージカタログ
 
-<a name="how-to-create-a-node-from-open-api-document"></a>
+<a name="how-to-create-a-node-from-openapi-document"></a>
 ## OpenAPIドキュメントからノードを生成する方法
 node-red-nodegenコマンドの最初の引数として、OpenAPIドキュメントのURL又はファイルパスを指定できます。
 
